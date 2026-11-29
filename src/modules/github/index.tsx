@@ -3,6 +3,7 @@
 
 import { GitBranchIcon } from "@icons"
 import { useQuery } from "@tanstack/react-query"
+import { BlurFade } from "@components/animations/blur-fade"
 
 type Contribution = {
   date: string
@@ -62,24 +63,34 @@ const GitHub = () => {
   })
 
   return (
-    <section className="w-full flex flex-col justify-center items-center z-10 max-w-4xl relative">
+    <section className="w-full flex flex-col justify-center items-center z-10 max-w-4xl relative px-4 sm:px-6">
 
       <div className="w-full flex flex-col items-center md:items-start justify-center mb-8">
-        <div className="flex flex-row items-center justify-center mb-4">
-          <GitBranchIcon className="w-4 h-4 stroke-2 stroke-violet-500" />
-          <p className="text-gray-200 text-sm font-medium ml-2">
-            Activity
+        <BlurFade delay={0} inView>
+          <div className="flex flex-row items-center justify-center md:justify-start mb-4 mt-24">
+            <GitBranchIcon className="w-4 h-4 stroke-2 stroke-violet-500" />
+            <p className="text-gray-200 text-sm font-medium ml-2">
+              Activity
+            </p>
+          </div>
+        </BlurFade>
+
+        <BlurFade delay={0.1} inView>
+          <h2 className="text-4xl sm:text-5xl bg-clip-text text-transparent bg-gradient-to-b from-gray-100 to-gray-300 font-semibold text-center md:text-start leading-tight tracking-tight">
+            Always building
+          </h2>
+        </BlurFade>
+
+        <BlurFade delay={0.15} inView>
+          <p className="text-gray-400 text-center md:text-start text-sm md:text-base mt-2 md:leading-7">
+            A live look at my contributions and open-source activity.
           </p>
-        </div>
-        <h1 className="text-4xl sm:text-5xl bg-clip-text text-transparent bg-gradient-to-b from-gray-100 to-gray-300 font-semibold text-center md:text-start leading-tight tracking-tight">
-          Always building
-        </h1>
-        <p className="text-gray-400 text-center md:text-start text-sm md:text-base mt-2 md:leading-7">
-          A live look at my contributions and open-source activity.
-        </p>
+        </BlurFade>
       </div>
 
-      <div className="w-full rounded-xl p-2 bg-primary border border-gray-900">
+      <BlurFade delay={0.2} inView className="w-full relative">
+        <div className="absolute -inset-10 bg-violet-500/5 rounded-full blur-3xl pointer-events-none" />
+        <div className="w-full rounded-xl p-2 bg-primary border border-gray-900 relative">
         <div className="w-full rounded-lg bg-secondary flex flex-col p-6 gap-6">
 
           {isLoading && (
@@ -168,6 +179,7 @@ const GitHub = () => {
 
         </div>
       </div>
+      </BlurFade>
 
     </section>
   )
