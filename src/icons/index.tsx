@@ -51,6 +51,7 @@ export const MailIcon = (props: IconProps) => <Icon name="Mail" {...props} />;
 export const PhoneIcon = (props: IconProps) => <Icon name="Phone" {...props} />;
 export const PlusIcon = (props: IconProps) => <Icon name="Plus" {...props} />;
 export const PrintIcon = (props: IconProps) => <Icon name="Print" {...props} />;
+export const QuoteIcon = (props: IconProps) => <Icon name="Quote" {...props} />;
 export const RocketIcon = (props: IconProps) => <Icon name="Rocket" {...props} />;
 export const SearchIcon = (props: IconProps) => <Icon name="Search" {...props} />;
 export const SettingsIcon = (props: IconProps) => <Icon name="Settings" {...props} />;

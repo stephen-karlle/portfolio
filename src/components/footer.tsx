@@ -101,7 +101,7 @@ const Footer = () => {
         {/* Bottom */}
         <div className="flex items-center justify-between border-t border-white/[0.04] pt-6 flex-wrap gap-3">
           <p className="text-[11px] text-gray-700 tracking-wide">
-            © 2025 <span className="text-gray-600">Stephen Karlle</span>. All rights reserved.
+            © 2026 <span className="text-gray-600">Stephen Karlle</span>. All rights reserved.
           </p>
           <p className="text-[11px] text-gray-700 tracking-wide">
             Built with Next.js & Tailwind
