@@ -1,4 +1,4 @@
-import { Icon, IconProps } from "./icon";
+import { Icon, IconProps } from "@/components/icons/icon";
 
 export const ArrowIcon = (props: IconProps) => <Icon name="Arrow" {...props} />;
 export const AsteriskIcon = (props: IconProps) => <Icon name="Asterisk" {...props} />;

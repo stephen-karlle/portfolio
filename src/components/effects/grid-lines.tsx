@@ -1,7 +1,7 @@
 import { SVGProps, useId } from "react";
 import { twMerge } from "tailwind-merge";
 
-type GridLinesProps = & SVGProps<SVGSVGElement> & {
+type GridLinesProps = SVGProps<SVGSVGElement> & {
   width?: number;
   height?: number;
   x?: number;
@@ -10,9 +10,9 @@ type GridLinesProps = & SVGProps<SVGSVGElement> & {
   strokeDasharray?: string;
   className?: string;
   [key: string]: unknown;
-}
+};
 
-const GridLines = ({
+export function GridLines({
   width = 150,
   height = 150,
   x = 0,
@@ -21,7 +21,7 @@ const GridLines = ({
   squares,
   className,
   ...props
-}: GridLinesProps) => {
+}: GridLinesProps) {
   const id = useId();
 
   return (
@@ -34,19 +34,8 @@ const GridLines = ({
       {...props}
     >
       <defs>
-        <pattern
-          id={id}
-          width={width}
-          height={height}
-          patternUnits="userSpaceOnUse"
-          x={x}
-          y={y}
-        >
-          <path
-            d={`M.5 ${height}V.5H${width}`}
-            fill="none"
-            strokeDasharray={strokeDasharray}
-          />
+        <pattern id={id} width={width} height={height} patternUnits="userSpaceOnUse" x={x} y={y}>
+          <path d={`M.5 ${height}V.5H${width}`} fill="none" strokeDasharray={strokeDasharray} />
         </pattern>
       </defs>
       <rect width="100%" height="100%" strokeWidth={0} fill={`url(#${id})`} />
@@ -67,7 +56,3 @@ const GridLines = ({
     </svg>
   );
 }
-
-
-export default GridLines;
-

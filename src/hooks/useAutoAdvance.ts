@@ -6,10 +6,10 @@ type AutoAdvanceOptions = {
   onAdvance: () => void;
 };
 
-export const useAutoAdvance = ({ isRunning, intervalMs, onAdvance }: AutoAdvanceOptions) => {
+export function useAutoAdvance({ isRunning, intervalMs, onAdvance }: AutoAdvanceOptions) {
   useEffect(() => {
     if (!isRunning) return;
     const interval = setInterval(onAdvance, intervalMs);
     return () => clearInterval(interval);
   }, [isRunning, intervalMs, onAdvance]);
-};
+}

@@ -1,8 +1,8 @@
 import { motion, MotionStyle, Transition } from "motion/react";
-import { cn } from "@lib/utils";
+
+import { cn } from "@/lib/utils";
 
 type BeamBorderProps = {
- 
   size?: number;
   duration?: number;
   delay?: number;
@@ -13,9 +13,9 @@ type BeamBorderProps = {
   style?: React.CSSProperties;
   reverse?: boolean;
   initialOffset?: number;
-}
+};
 
-const BeamBorder = ({
+export function BeamBorder({
   className,
   size = 50,
   delay = 0,
@@ -26,7 +26,7 @@ const BeamBorder = ({
   style,
   reverse = false,
   initialOffset = 0,
-}: BeamBorderProps) => {
+}: BeamBorderProps) {
   return (
     <div className="bg-gray-900 pointer-events-none absolute inset-0 rounded-[inherit] border border-transparent [mask-clip:padding-box,border-box] [mask-composite:intersect] [mask-image:linear-gradient(transparent,transparent),linear-gradient(#000,#000)]">
       <motion.div
@@ -60,6 +60,4 @@ const BeamBorder = ({
       />
     </div>
   );
-};
-
-export default BeamBorder;
+}

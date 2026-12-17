@@ -1,7 +1,7 @@
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type RefObject } from "react";
 
-export const useInView = <T extends HTMLElement = HTMLElement>(): [React.RefObject<T>, boolean] => {
-  const ref = useRef<T>(null!);
+export function useInView<T extends HTMLElement = HTMLElement>(): [RefObject<T | null>, boolean] {
+  const ref = useRef<T>(null);
   const [inView, setInView] = useState(false);
 
   useEffect(() => {
@@ -9,12 +9,12 @@ export const useInView = <T extends HTMLElement = HTMLElement>(): [React.RefObje
       ([entry]) => {
         if (entry.isIntersecting) {
           setInView(true);
-          observer.disconnect(); // Stop observing after first trigger
+          observer.disconnect();
         }
       },
       {
-        threshold: 0.6, // Adjust this based on how much of the element should be visible
-      }
+        threshold: 0.6,
+      },
     );
 
     if (ref.current) {
@@ -25,4 +25,4 @@ export const useInView = <T extends HTMLElement = HTMLElement>(): [React.RefObje
   }, []);
 
   return [ref, inView];
-};
+}

@@ -1,5 +1,6 @@
-import { cn } from "@lib/utils";
 import { ComponentPropsWithoutRef } from "react";
+
+import { cn } from "@/lib/utils";
 
 type MarqueeProps = ComponentPropsWithoutRef<"div"> & {
   reverse?: boolean;
@@ -7,7 +8,7 @@ type MarqueeProps = ComponentPropsWithoutRef<"div"> & {
   vertical?: boolean;
   repeat?: number;
   gradient?: boolean;
-}
+};
 
 export function Marquee({
   className,
@@ -46,9 +47,8 @@ export function Marquee({
             {children}
           </div>
         ))}
-      {gradient &&  <div className="h-full w-32 bg-gradient-to-r from-transparent to-primary absolute right-0" />}
-      {gradient &&  <div className="h-full w-32 bg-gradient-to-l from-transparent to-primary absolute left-0" />}
-
+      {gradient && <div className="h-full w-32 bg-gradient-to-r from-transparent to-primary absolute right-0" />}
+      {gradient && <div className="h-full w-32 bg-gradient-to-l from-transparent to-primary absolute left-0" />}
     </div>
   );
 }

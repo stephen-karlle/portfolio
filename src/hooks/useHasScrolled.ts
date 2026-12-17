@@ -1,7 +1,6 @@
 import { RefObject, useEffect, useState } from "react";
 
-export const useHasScrolled = (scrollRef: RefObject<HTMLElement | null>, offset: number) => {
-
+export function useHasScrolled(scrollRef: RefObject<HTMLElement | null>, offset: number) {
   const [hasScrolled, setHasScrolled] = useState(false);
 
   useEffect(() => {
@@ -15,7 +14,6 @@ export const useHasScrolled = (scrollRef: RefObject<HTMLElement | null>, offset:
     container.addEventListener("scroll", handleScroll, { passive: true });
     return () => container.removeEventListener("scroll", handleScroll);
   }, [scrollRef, offset]);
- 
+
   return hasScrolled;
 }
-

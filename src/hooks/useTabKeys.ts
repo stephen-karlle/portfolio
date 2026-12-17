@@ -1,6 +1,10 @@
 import { useRef, type KeyboardEvent } from "react";
 
-export const useTabKeys = <T extends HTMLElement>(count: number, selectedIndex: number, onSelect: (index: number) => void) => {
+export function useTabKeys<T extends HTMLElement>(
+  count: number,
+  selectedIndex: number,
+  onSelect: (index: number) => void,
+) {
   const listRef = useRef<T>(null);
 
   const handleKeyDown = (event: KeyboardEvent<T>) => {
@@ -19,4 +23,4 @@ export const useTabKeys = <T extends HTMLElement>(count: number, selectedIndex: 
   };
 
   return { listRef, handleKeyDown };
-};
+}

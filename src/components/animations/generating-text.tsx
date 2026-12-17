@@ -1,11 +1,12 @@
-import { useInView } from "@hooks/useInView";
 import { useEffect, useState } from "react";
+
+import { useInView } from "@/hooks/useInView";
 
 type GeneratingTextProps = {
   message: string;
 };
 
-const GeneratingText = ({ message }: GeneratingTextProps) => {
+export function GeneratingText({ message }: GeneratingTextProps) {
   const staggerDelay = 50;
   const [displayedWords, setDisplayedWords] = useState<string[]>([]);
   const [isGenerating, setIsGenerating] = useState<boolean>(false);
@@ -38,16 +39,9 @@ const GeneratingText = ({ message }: GeneratingTextProps) => {
   }, [inView, message]);
 
   return (
-    <p
-      ref={ref}
-      className="w-fit text-sm text-gray-200 font-mono whitespace-pre-line [overflow-wrap:anywhere]"
-    >
-      {displayedWords.map((word, index) =>
-        word === undefined ? null : <span key={index}>{word + " "}</span>
-      )}
+    <p ref={ref} className="w-fit text-sm text-gray-200 font-mono whitespace-pre-line [overflow-wrap:anywhere]">
+      {displayedWords.map((word, index) => (word === undefined ? null : <span key={index}>{word + " "}</span>))}
       {isGenerating && <span className="text-gray-200 animate-pulse">●</span>}
     </p>
   );
-};
-
-export default GeneratingText;
+}

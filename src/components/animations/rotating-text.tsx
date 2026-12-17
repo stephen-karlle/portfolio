@@ -1,9 +1,9 @@
 "use client";
 
-import { cn } from "@lib/utils";
-import { AnimatePresence, motion, MotionProps } from "motion/react";
 import { useEffect, useState } from "react";
+import { AnimatePresence, motion, MotionProps } from "motion/react";
 
+import { cn } from "@/lib/utils";
 
 interface RotatingTextProps {
   words: string[];
@@ -30,19 +30,13 @@ export function RotatingText({
       setIndex((prevIndex) => (prevIndex + 1) % words.length);
     }, duration);
 
-    // Clean up interval on unmount
     return () => clearInterval(interval);
   }, [words, duration]);
 
   return (
     <div className="overflow-hidden py-2">
       <AnimatePresence mode="wait" initial={false}>
-        <motion.h1
-          initial={false}
-          key={words[index]}
-          className={cn(className)}
-          {...motionProps}
-        >
+        <motion.h1 initial={false} key={words[index]} className={cn(className)} {...motionProps}>
           {words[index]}
         </motion.h1>
       </AnimatePresence>
