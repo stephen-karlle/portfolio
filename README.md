@@ -1,36 +1,41 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Stephen Karlle's portfolio
 
-## Getting Started
-
-First, run the development server:
+Live at [karlle.vercel.app](https://karlle.vercel.app). Next.js 16, React 19, Tailwind 4 and Motion.
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
+bun install
 bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+`bun run typecheck` and `bun run lint` check the code.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Where things live
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+The code follows the same style guide as the Astral frontend.
 
-## Learn More
+```
+src/
+  app/                  pages, each renders one section
+  components/
+    ui/ animations/ effects/ icons/
+  features/
+    layout/ home/ hero/ skills/ about/ testimonials/ contact/
+    projects/
+      board/            the floating board on the home page
+      details/          the page every project gets
+      astral/           the full breakdown of Astral
+      shared/           project data, logos and breakdown parts
+  hooks/ lib/ providers/ stores/
+```
 
-To learn more about Next.js, take a look at the following resources:
+Inside a feature: `components/`, `constants/`, `hooks/ui/`, `types/`, `utils/` and an `index.ts`. Other features import only from that `index.ts`.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Add a project
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+1. Add it to `src/features/projects/shared/constants/projects.ts`. It gets a tile on the board and its own page.
+2. Add its logo in `src/features/projects/shared/components/logos/`.
 
-## Deploy on Vercel
+For a full breakdown like Astral:
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. Copy `src/features/projects/astral` and change the text in `constants/`.
+2. Add a page in `src/app/(home)/project/<name>/page.tsx`.
