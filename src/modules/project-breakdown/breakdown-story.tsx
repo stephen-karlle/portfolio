@@ -1,21 +1,21 @@
 import type { ReactNode } from "react"
 import { BlurFade } from "@components/animations/blur-fade"
-import CaseText from "./case-text"
+import BreakdownText from "./breakdown-text"
 
-type CaseStoryProps = {
+type BreakdownStoryProps = {
   title: string
   paragraphs: string[]
   children: ReactNode
 }
 
-const CaseStory = ({ title, paragraphs, children }: CaseStoryProps) => {
+const BreakdownStory = ({ title, paragraphs, children }: BreakdownStoryProps) => {
   return (
     <BlurFade inView className="w-full">
       <article className="flex w-full flex-col gap-6">
         <div className="flex flex-col gap-3">
           <h3 className="text-lg font-semibold tracking-tight text-gray-100">{title}</h3>
           {paragraphs.map((paragraph) => (
-            <CaseText key={paragraph}>{paragraph}</CaseText>
+            <BreakdownText key={paragraph}>{paragraph}</BreakdownText>
           ))}
         </div>
         {children}
@@ -24,4 +24,4 @@ const CaseStory = ({ title, paragraphs, children }: CaseStoryProps) => {
   )
 }
 
-export default CaseStory
+export default BreakdownStory

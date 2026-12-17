@@ -4,30 +4,39 @@ import Link from "next/link"
 import { ArrowIcon } from "@icons"
 import {
   astralArchitecture,
+  astralDesign,
   astralFacts,
+  astralIdeas,
   astralLimits,
   astralNumbers,
+  astralPayrollScreens,
+  astralPayrollSteps,
   astralProblem,
+  astralScreenGroups,
   astralStack,
-  astralThinking,
-} from "@data/astral-case-study"
+} from "@data/astral-breakdown"
 import ProjectBackdrop from "@modules/projects/project-backdrop"
-import CaseFigure from "../case-figure"
-import CaseSection from "../case-section"
-import CaseStory from "../case-story"
-import CaseText from "../case-text"
+import BreakdownFigure from "../breakdown-figure"
+import BreakdownSection from "../breakdown-section"
+import BreakdownStory from "../breakdown-story"
+import BreakdownText from "../breakdown-text"
+import ScreenGallery from "../screen-gallery"
 import AccessChecks from "./access-checks"
 import PayslipPages from "./payslip-pages"
 
 const IMAGE_PATH = "/images/projects/astral"
-const PANEL_SIZES = "(max-width: 640px) 100vw, 340px"
+const PANEL_SIZES = "(max-width: 640px) 100vw, 640px"
+const PHONE_SCREENS = [
+  { name: "phone-home", alt: "Employee home on a phone with a Clock out button", caption: "Home, with the clock." },
+  { name: "phone-payslips", alt: "Payslips on a phone", caption: "Payslips." },
+]
 
-const AstralCaseStudy = () => {
+const AstralBreakdown = () => {
   return (
     <article className="flex flex-col items-center justify-center w-full z-10">
       <ProjectBackdrop />
 
-      <div className="relative w-full flex flex-col justify-center items-start pt-20 pb-32 max-w-3xl gap-14">
+      <div className="relative w-full flex flex-col justify-center items-start pt-20 pb-32 max-w-5xl gap-16 sm:px-6">
         <header className="flex w-full flex-col gap-10">
           <Link
             href="/#projects"
@@ -46,7 +55,7 @@ const AstralCaseStudy = () => {
             </p>
           </div>
 
-          <CaseFigure
+          <BreakdownFigure
             src={`${IMAGE_PATH}/landing.webp`}
             alt="Astral landing page with the headline Philippine payroll, right to the centavo"
             caption="The landing page. On the site, dragging the salary changes the payslip."
@@ -65,43 +74,111 @@ const AstralCaseStudy = () => {
           </dl>
         </header>
 
-        <CaseSection title="The problem">
+        <BreakdownSection title="The problem">
           {astralProblem.map((paragraph) => (
-            <CaseText key={paragraph}>{paragraph}</CaseText>
+            <BreakdownText key={paragraph}>{paragraph}</BreakdownText>
           ))}
-        </CaseSection>
+        </BreakdownSection>
 
-        <CaseSection title="My thinking">
-          {astralThinking.map(({ lead, text }) => (
-            <CaseText key={lead}>
+        <BreakdownSection title="The idea">
+          {astralIdeas.map(({ lead, text }) => (
+            <BreakdownText key={lead}>
               <strong className="font-medium text-gray-100">{lead}</strong> {text}
-            </CaseText>
+            </BreakdownText>
           ))}
-          <CaseFigure
-            src={`${IMAGE_PATH}/home.webp`}
-            alt="Astral home screen saying payday is on Dec 29 and the payroll needs approval"
-            caption="The home screen, with demo data for a made-up company called Acme Coffee."
-            width={2160}
-            height={1350}
-            className="mt-3"
-          />
-        </CaseSection>
+        </BreakdownSection>
 
-        <CaseSection title="The stack, and why">
+        <BreakdownSection title="UI and UX">
+          <div className="mt-2 flex w-full flex-col gap-16">
+            {astralDesign.map(({ title, text, image, alt, caption }) => (
+              <BreakdownStory key={title} title={title} paragraphs={[text]}>
+                <BreakdownFigure src={image} alt={alt} caption={caption} width={2400} height={1500} />
+              </BreakdownStory>
+            ))}
+
+            <BreakdownStory
+              title="The cutoff is always in view"
+              paragraphs={["Payroll is a race with dates. This ruler sits at the top of every screen on desktop: today, payday, and the day the cutoff ends."]}
+            >
+              <BreakdownFigure
+                src={`${IMAGE_PATH}/screens/day-ruler.webp`}
+                alt="Day ruler marking today, payday and the end of the cutoff"
+                caption="The days between today and payday are the days left to fix things."
+                width={2400}
+                height={96}
+                isScrollable
+              />
+            </BreakdownStory>
+
+            <BreakdownStory
+              title="The same app on a phone"
+              paragraphs={["A barista clocks out on a phone, not a laptop. The menu folds away, and the first thing on screen is still the sentence and the one button."]}
+            >
+              <div className="grid w-full max-w-2xl grid-cols-2 gap-4 sm:gap-8">
+                {PHONE_SCREENS.map(({ name, alt, caption }) => (
+                  <BreakdownFigure
+                    key={name}
+                    src={`${IMAGE_PATH}/screens/${name}.webp`}
+                    alt={alt}
+                    caption={caption}
+                    width={1170}
+                    height={2532}
+                    sizes="(max-width: 640px) 50vw, 640px"
+                  />
+                ))}
+              </div>
+            </BreakdownStory>
+          </div>
+        </BreakdownSection>
+
+        <BreakdownSection title="How a payroll runs">
+          <ol className="grid w-full grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            {astralPayrollSteps.map(({ name, text }, index) => (
+              <li key={name} className="flex flex-col gap-2 rounded-xl border border-gray-900 bg-secondary p-5">
+                <span className="font-mono text-xs text-violet-400">{index + 1}</span>
+                <span className="text-base font-medium text-gray-200">{name}</span>
+                <span className="text-sm leading-6 text-gray-400">{text}</span>
+              </li>
+            ))}
+          </ol>
+          <div className="mt-4 grid w-full grid-cols-1 gap-6 md:grid-cols-2">
+            {astralPayrollScreens.map(({ image, alt, caption }) => (
+              <BreakdownFigure key={image} src={image} alt={alt} caption={caption} width={2400} height={1500} sizes="(max-width: 768px) 100vw, 960px" />
+            ))}
+          </div>
+        </BreakdownSection>
+
+        <BreakdownSection title="Every screen">
+          <BreakdownText>Click one to open it. All of it is demo data for a made-up company called Acme Coffee.</BreakdownText>
+          <ScreenGallery groups={astralScreenGroups} />
+        </BreakdownSection>
+
+        <BreakdownSection title="The stack, and why">
           <dl className="flex w-full flex-col divide-y divide-gray-900">
             {astralStack.map(({ name, reason }) => (
-              <div key={name} className="grid grid-cols-1 gap-1 py-4 first:pt-0 sm:grid-cols-[14rem_1fr] sm:gap-6">
+              <div key={name} className="grid grid-cols-1 gap-1 py-4 first:pt-0 sm:grid-cols-[18rem_1fr] sm:gap-6">
                 <dt className="text-sm font-medium leading-6 text-gray-200">{name}</dt>
-                <dd className="text-sm leading-6 text-gray-400">{reason}</dd>
+                <dd className="max-w-2xl text-sm leading-6 text-gray-400">{reason}</dd>
               </div>
             ))}
           </dl>
-          <CaseText>{astralArchitecture}</CaseText>
-        </CaseSection>
+        </BreakdownSection>
 
-        <CaseSection title="The hard parts">
+        <BreakdownSection title="How the code is organized">
+          <div className="grid w-full grid-cols-1 gap-4 md:grid-cols-2">
+            {astralArchitecture.map(({ name, text, tree }) => (
+              <div key={name} className="flex flex-col gap-4 rounded-xl border border-gray-900 bg-secondary p-5 sm:p-6">
+                <h3 className="text-base font-medium text-gray-200">{name}</h3>
+                <p className="text-sm leading-6 text-gray-400">{text}</p>
+                <pre className="mt-auto overflow-x-auto rounded-lg bg-primary p-4 font-mono text-xs leading-6 text-gray-400">{tree.join("\n")}</pre>
+              </div>
+            ))}
+          </div>
+        </BreakdownSection>
+
+        <BreakdownSection title="The hard parts">
           <div className="mt-3 flex w-full flex-col gap-16">
-            <CaseStory
+            <BreakdownStory
               title="One company never sees another"
               paragraphs={[
                 "Many companies share one database, so one careless query could show someone else's salaries. The company comes from the web address and is checked against who is logged in, on every request. It is never read from a form.",
@@ -109,9 +186,9 @@ const AstralCaseStudy = () => {
               ]}
             >
               <AccessChecks />
-            </CaseStory>
+            </BreakdownStory>
 
-            <CaseStory
+            <BreakdownStory
               title="It takes two people to send money"
               paragraphs={[
                 "Whoever makes a payout cannot approve it. This is on from the start, and an admin has to turn it off on purpose.",
@@ -119,7 +196,7 @@ const AstralCaseStudy = () => {
               ]}
             >
               <div className="grid w-full max-w-2xl grid-cols-1 gap-5 sm:grid-cols-2">
-                <CaseFigure
+                <BreakdownFigure
                   src={`${IMAGE_PATH}/payout-approver.webp`}
                   alt="Payout panel with an active Approve payout button"
                   caption="Mia did not make this payout. She can approve it."
@@ -127,7 +204,7 @@ const AstralCaseStudy = () => {
                   height={808}
                   sizes={PANEL_SIZES}
                 />
-                <CaseFigure
+                <BreakdownFigure
                   src={`${IMAGE_PATH}/payout-maker.webp`}
                   alt="Payout panel explaining that another person must approve"
                   caption="Ana made it. She is told who can approve, and why."
@@ -136,25 +213,25 @@ const AstralCaseStudy = () => {
                   sizes={PANEL_SIZES}
                 />
               </div>
-            </CaseStory>
+            </BreakdownStory>
 
-            <CaseStory
+            <BreakdownStory
               title="The payslip designer I had to simplify"
               paragraphs={[
                 "I first built a full editor in the style of Figma, with layers and settings for everything. It was powerful, and too hard for the HR people it was for.",
                 "So I turned it around. A short panel covers what most companies want: a style, a logo, a color, what to show. The payslip itself is the canvas, and you can still drag anything on it.",
               ]}
             >
-              <CaseFigure
-                src={`${IMAGE_PATH}/payslip-designer.webp`}
+              <BreakdownFigure
+                src={`${IMAGE_PATH}/screens/payslip-designer.webp`}
                 alt="Payslip designer with a payslip canvas beside a simple panel of styles, logo and colors"
                 caption="The designer today. Acme Coffee and its people are demo data."
-                width={2160}
-                height={1350}
+                width={2400}
+                height={1500}
               />
-            </CaseStory>
+            </BreakdownStory>
 
-            <CaseStory
+            <BreakdownStory
               title="Payslips that grow with the data"
               paragraphs={[
                 "A design is drawn once, but one person has four lines of pay and another has eleven. The PDF cannot cut lines off or print over the footer.",
@@ -162,14 +239,14 @@ const AstralCaseStudy = () => {
               ]}
             >
               <PayslipPages />
-            </CaseStory>
+            </BreakdownStory>
           </div>
-        </CaseSection>
+        </BreakdownSection>
 
-        <CaseSection title="The result">
-          <CaseText>
+        <BreakdownSection title="The result">
+          <BreakdownText>
             Astral runs a full payroll from start to finish: people, hours, approval, payslips, payout, books and government forms. The web app and the API are built to run on Vercel.
-          </CaseText>
+          </BreakdownText>
           <dl className="grid w-full grid-cols-1 gap-6 py-2 sm:grid-cols-3">
             {astralNumbers.map(({ value, label }) => (
               <div key={label} className="flex flex-col-reverse gap-1">
@@ -184,10 +261,10 @@ const AstralCaseStudy = () => {
               <li key={limit}>{limit}</li>
             ))}
           </ul>
-        </CaseSection>
+        </BreakdownSection>
       </div>
     </article>
   )
 }
 
-export default AstralCaseStudy
+export default AstralBreakdown

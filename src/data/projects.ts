@@ -14,7 +14,6 @@ export type Project = {
   isOnline: boolean;
   createdAt: string;
   link?: string;
-  hasCaseStudy?: boolean;
 };
 
 export const projectsData: Project[] = [
@@ -26,14 +25,13 @@ export const projectsData: Project[] = [
     accent: "#f97316",
     images: ["/images/projects/astral/landing.webp"],
     technologies: ["Next.js 16", "React 19", "TypeScript", "TailwindCSS 4", "TanStack Query", "Zod", "Base UI", "NestJS 12", "Drizzle", "PostgreSQL", "better-auth", "Stripe", "Resend"],
-    tags: ["Payroll", "SaaS", "Case Study"],
+    tags: ["Payroll", "SaaS"],
     features: [],
     description: "Payroll for companies in the Philippines, made so the person running it always knows what to do next.",
     isFeatured: true,
     isDeployed: true,
     isOnline: false,
     createdAt: "2026",
-    hasCaseStudy: true,
   },
   {
     name: "Swayed",

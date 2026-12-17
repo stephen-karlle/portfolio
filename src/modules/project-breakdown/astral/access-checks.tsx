@@ -1,4 +1,4 @@
-import { astralAccessChecks } from "@data/astral-case-study"
+import { astralAccessChecks } from "@data/astral-breakdown"
 import { cn } from "@lib/utils"
 
 const AccessChecks = () => {
