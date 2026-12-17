@@ -6,7 +6,6 @@ import { Meteors } from '@components/effects/meteor'
 import Vignette from '@components/effects/vignette'
 import Glows from '@components/effects/glows'
 import Button from '@components/ui/button'
-import { MagicCard } from '@components/effects/magic-card'
 import { BlurFade } from '@components/animations/blur-fade'
 
 const glows = [
@@ -25,7 +24,7 @@ const Contact = () => {
       <div className="w-full flex flex-col items-center justify-center z-40">
         <BlurFade delay={0} inView>
           <div className="flex flex-row items-center justify-center mb-4 mt-24">
-            <ArrowIcon className="w-4 h-4 stroke-2 stroke-yellow-500 -rotate-45" />
+            <ArrowIcon className="w-4 h-4 stroke-2 stroke-red-500 -rotate-45" />
             <p className="text-gray-200 text-sm font-medium ml-2">
               Connect
             </p>
@@ -45,29 +44,19 @@ const Contact = () => {
         </BlurFade>
 
         <BlurFade delay={0.3} inView>
-          <MagicCard
-            mode="orb"
-            glowFrom="#8b5cf6"
-            glowTo="#a855f7"
-            glowSize={260}
-            glowBlur={50}
-            glowOpacity={0.18}
-            className="rounded-2xl"
-          >
-            <div className="flex flex-col items-center justify-center gap-4 px-8 py-6 sm:px-12 sm:py-8 bg-[#070912]/95 rounded-2xl">
-              <p className="text-gray-500 text-xs sm:text-sm text-center">
-                Let&apos;s build something great.
-              </p>
-              <Button
-                beam
-                onClick={() => window.open(behance, "_blank")}
-                className="flex flex-row flex-shrink-0 items-center gap-2"
-              >
-                Get in touch
-                <ArrowIcon className="w-4 h-4 stroke-2 stroke-white" />
-              </Button>
-            </div>
-          </MagicCard>
+          <div className="flex flex-col items-center justify-center gap-4">
+            <p className="text-gray-500 text-xs sm:text-sm text-center">
+              Let&apos;s build something great.
+            </p>
+            <Button
+              beam
+              onClick={() => window.open(behance, "_blank")}
+              className="flex flex-row flex-shrink-0 items-center gap-2"
+            >
+              Get in touch
+              <ArrowIcon className="w-4 h-4 stroke-2 stroke-white" />
+            </Button>
+          </div>
         </BlurFade>
       </div>
     </section>
