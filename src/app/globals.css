@@ -44,14 +44,20 @@
   }
 }
 
-.stack-plate {
-  transform: matrix(0.87, 0.42, -0.87, 0.42, 0, 0);
-  box-shadow: 1.2px 1.2px 0 #39457a, 2.4px 2.4px 0 #2a345f, 3.6px 3.6px 0 #1c2445, 4.8px 4.8px 0 #0c1226;
-}
-
-.stack-plate-lit {
-  box-shadow: 1.2px 1.2px 0 #7c3aed, 2.4px 2.4px 0 #8b5cf6, 3.6px 3.6px 0 #a78bfa, 4.8px 4.8px 0 #ddd6fe,
-    24px 24px 90px 0 rgb(139 92 246 / 0.45);
+.spotlight-beam {
+  background-image: conic-gradient(
+    from 152deg at 50% 0%,
+    transparent,
+    rgb(167 139 250 / 0.03) 4deg,
+    rgb(139 92 246 / 0.12) 9deg,
+    rgb(167 139 250 / 0.21) 16deg,
+    rgb(196 181 253 / 0.3) 28deg,
+    rgb(167 139 250 / 0.21) 40deg,
+    rgb(139 92 246 / 0.12) 47deg,
+    rgb(167 139 250 / 0.03) 52deg,
+    transparent 56deg
+  );
+  mask-image: linear-gradient(to bottom, transparent 14%, rgb(0 0 0 / 0.35) 34%, black 52%, black 78%, transparent);
 }
 
 @utility glow {
