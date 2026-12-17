@@ -21,7 +21,7 @@ const ProjectStorage = ({ projects, activeIndex }: ProjectStorageProps) => {
           <path
             d={ARC_PATH}
             fill="none"
-            stroke={projects[activeIndex].accent}
+            stroke="#8b5cf6"
             strokeWidth={5}
             strokeLinecap="round"
             pathLength={100}

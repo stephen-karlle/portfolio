@@ -2,7 +2,8 @@ import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
   devIndicators: false,
-  images:{
+  images: {
+    qualities: [75, 95],
     remotePatterns: [
       {
         protocol: 'https',

@@ -1,6 +1,7 @@
-import { AnimatePresence, motion } from "motion/react"
+import { motion } from "motion/react"
 
-const WALL_HEIGHT = 32
+const LIGHT_COLOR = "#8b5cf6"
+const WALL_HEIGHT = 18
 const WALL_LEAN = -0.4666
 const HIDDEN_HEIGHT = 20
 
@@ -10,31 +11,17 @@ const walls = [
 ]
 
 type BoardLightProps = {
-  accent: string
   hasEntered: boolean
 }
 
-const BoardLight = ({ accent, hasEntered }: BoardLightProps) => {
+const BoardLight = ({ hasEntered }: BoardLightProps) => {
   return (
     <div aria-hidden className="absolute left-1/2 top-1/2 hidden h-0 w-0 lg:block lg:scale-68 xl:scale-86 2xl:scale-95">
-      <AnimatePresence>
-        {hasEntered && <LightLayer key={accent} accent={accent} />}
-      </AnimatePresence>
-    </div>
-  )
-}
-
-const LightLayer = ({ accent }: { accent: string }) => {
-  const wallId = `board-wall-${accent.slice(1)}`
-  const streaksId = `board-streaks-${accent.slice(1)}`
-
-  return (
-    <motion.div
+      <motion.div
       className="absolute inset-0"
-      style={{ "--light": accent } as React.CSSProperties}
+      style={{ "--light": LIGHT_COLOR } as React.CSSProperties}
       initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      exit={{ opacity: 0 }}
+      animate={hasEntered ? { opacity: 1 } : undefined}
       transition={{ duration: 0.9, ease: "easeInOut" }}
     >
       <div
@@ -59,27 +46,28 @@ const LightLayer = ({ accent }: { accent: string }) => {
 
       <svg width="1" height="1" className="absolute left-0 top-0 overflow-visible">
         <defs>
-          <linearGradient id={wallId} x1="0" y1="1" x2="0" y2="0">
+          <linearGradient id="board-wall" x1="0" y1="1" x2="0" y2="0">
             <stop offset="0" stopColor="#ffffff" />
             <stop offset="0.1" style={{ stopColor: "color-mix(in srgb, var(--light) 45%, #ffffff)" }} />
             <stop offset="0.34" style={{ stopColor: "color-mix(in srgb, var(--light) 95%, #ffffff)" }} />
             <stop offset="0.72" style={{ stopColor: "color-mix(in srgb, var(--light) 55%, #060a16)" }} />
             <stop offset="1" style={{ stopColor: "color-mix(in srgb, var(--light) 18%, #050914)" }} />
           </linearGradient>
-          <linearGradient id={streaksId} x1="0" x2="0.09" y1="0" y2="0" spreadMethod="reflect">
+          <linearGradient id="board-streaks" x1="0" x2="0.09" y1="0" y2="0" spreadMethod="reflect">
             <stop offset="0" stopColor="#ffffff" stopOpacity="0.1" />
             <stop offset="1" stopColor="#ffffff" stopOpacity="0" />
           </linearGradient>
         </defs>
         {walls.map(({ x, y, width, slope }) => (
           <g key={x} transform={`matrix(1 ${slope} ${WALL_LEAN} 1 ${x} ${y})`}>
-            <rect y={-HIDDEN_HEIGHT} width={width} height={WALL_HEIGHT + HIDDEN_HEIGHT} fill={`url(#${wallId})`} />
-            <rect y={-HIDDEN_HEIGHT} width={width} height={WALL_HEIGHT + HIDDEN_HEIGHT} fill={`url(#${streaksId})`} />
+            <rect y={-HIDDEN_HEIGHT} width={width} height={WALL_HEIGHT + HIDDEN_HEIGHT} fill="url(#board-wall)" />
+            <rect y={-HIDDEN_HEIGHT} width={width} height={WALL_HEIGHT + HIDDEN_HEIGHT} fill="url(#board-streaks)" />
             <rect y={WALL_HEIGHT - 2} width={width} height="2.5" fill="#ffffff" opacity="0.9" />
           </g>
         ))}
       </svg>
     </motion.div>
+    </div>
   )
 }
 

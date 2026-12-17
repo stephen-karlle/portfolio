@@ -12,7 +12,8 @@ import BoardRail from "./board-rail"
 import BoardSidebar from "./board-sidebar"
 import ProjectTile from "./project-tile"
 
-const ADVANCE_MS = 3200
+const ADVANCE_MS = 2600
+const GLOW_ORDER_GAP = 3
 const SIDE_TILES = 2
 const FEWEST_COLUMNS = 4
 
@@ -23,7 +24,7 @@ const ProjectBoard = ({ projects }: { projects: Project[] }) => {
   const prefersReducedMotion = usePrefersReducedMotion()
   const [activeIndex, setActiveIndex] = useState(0)
   const [isPaused, setIsPaused] = useState(false)
-  const activeProject = projects[activeIndex]
+  const litIndexes = isPaused ? [activeIndex] : [activeIndex, (activeIndex + GLOW_ORDER_GAP) % projects.length]
   const columnCount = Math.max(projects.length - 1 - SIDE_TILES, FEWEST_COLUMNS)
 
   const advance = useCallback(() => setActiveIndex((current) => (current + 1) % projects.length), [projects.length])
@@ -41,7 +42,7 @@ const ProjectBoard = ({ projects }: { projects: Project[] }) => {
       order={index}
       hasEntered={hasEntered}
       isInView={isInView}
-      isLit={hasEntered && index === activeIndex}
+      isLit={hasEntered && litIndexes.includes(index)}
       isFeatured={index === 0}
       onActivate={() => setActiveIndex(index)}
       className={className}
@@ -50,7 +51,7 @@ const ProjectBoard = ({ projects }: { projects: Project[] }) => {
 
   return (
     <div className="pointer-events-none relative mt-10 flex w-full max-w-4xl items-center justify-center px-4 sm:px-6 lg:mt-0 lg:h-[36rem] lg:max-w-none lg:px-0 xl:h-[44rem] 2xl:h-[49rem]">
-      <BoardLight accent={activeProject.accent} hasEntered={hasEntered} />
+      <BoardLight hasEntered={hasEntered} />
       <div
         ref={boardRef}
         onMouseEnter={() => setIsPaused(true)}
