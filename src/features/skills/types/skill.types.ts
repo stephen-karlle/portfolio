@@ -5,6 +5,7 @@ type SkillIcon = ComponentType<{ className?: string }>;
 export type Skill = {
   name: string;
   icon: SkillIcon;
+  color?: string;
 };
 
 export type SkillFolder = {

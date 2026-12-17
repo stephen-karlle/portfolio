@@ -62,7 +62,7 @@ export function SkillSpace() {
           !isInView && "[&_*]:[animation-play-state:paused]",
         )}
       >
-        <span className="glow pointer-events-none absolute left-1/2 top-1/2 h-[30rem] w-[70rem] -translate-x-1/2 -translate-y-1/2 opacity-25 [--glow:#6d28d9]" />
+        <span className="glow pointer-events-none absolute left-1/2 top-1/2 h-[30rem] w-[70rem] -translate-x-1/2 -translate-y-1/2 opacity-50 [--glow:var(--color-light-deep)]" />
         <motion.ul
           id="skill-logos"
           role="tabpanel"
