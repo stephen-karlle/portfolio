@@ -85,9 +85,9 @@ export function LightFlare() {
     <div
       ref={ref}
       aria-hidden
-      className="pointer-events-none relative -mx-4 -mb-14 flex h-[15rem] justify-center self-stretch sm:-mb-20 sm:h-[24.5rem]"
+      className="pointer-events-none relative -mx-4 mb-6 flex h-[15rem] justify-center self-stretch sm:mb-10 sm:h-[24.5rem]"
     >
-      <div className="glow absolute top-[60%] h-[30rem] w-full opacity-25 sm:h-[38rem] sm:w-[78rem] [--glow:var(--color-violet-600)]" />
+      <div className="glow absolute top-[60%] h-[30rem] w-full opacity-35 sm:h-[38rem] sm:w-[78rem] [--glow:var(--color-light-deep)]" />
 
       <div
         className={cn(
@@ -99,10 +99,10 @@ export function LightFlare() {
           <svg viewBox="0 0 1200 560" className="absolute inset-0 h-full w-full overflow-visible">
             <defs>
               <radialGradient id="flare-body" gradientUnits="userSpaceOnUse" cx="600" cy="300" r="430">
-                <stop offset="0" stopColor="#d6bcff" />
-                <stop offset="0.28" stopColor="#a273ff" />
-                <stop offset="0.52" stopColor="#7c3aed" />
-                <stop offset="0.78" stopColor="#4c1d95" stopOpacity="0.75" />
+                <stop offset="0" stopColor="#8b5cf6" />
+                <stop offset="0.28" stopColor="#7644e0" />
+                <stop offset="0.52" stopColor="#5b28b5" />
+                <stop offset="0.78" stopColor="#3b1578" stopOpacity="0.7" />
                 <stop offset="1" stopColor="#1e0b45" stopOpacity="0" />
               </radialGradient>
               <radialGradient
@@ -111,8 +111,8 @@ export function LightFlare() {
                 r="1"
                 gradientTransform="translate(600 345) scale(200 120)"
               >
-                <stop offset="0" stopColor="#e6e2ff" stopOpacity="0.85" />
-                <stop offset="0.5" stopColor="#c3a6ff" stopOpacity="0.42" />
+                <stop offset="0" stopColor="#a78bfa" stopOpacity="0.45" />
+                <stop offset="0.5" stopColor="#8b5cf6" stopOpacity="0.28" />
                 <stop offset="1" stopColor="#8b5cf6" stopOpacity="0" />
               </radialGradient>
               <radialGradient
@@ -121,13 +121,13 @@ export function LightFlare() {
                 r="1"
                 gradientTransform="translate(600 280) scale(84 190)"
               >
-                <stop offset="0" stopColor="#ffffff" stopOpacity="0.8" />
-                <stop offset="0.42" stopColor="#f2f0ff" stopOpacity="0.7" />
-                <stop offset="0.72" stopColor="#dccbff" stopOpacity="0.4" />
+                <stop offset="0" stopColor="#ddd6fe" stopOpacity="0.42" />
+                <stop offset="0.42" stopColor="#c4b5fd" stopOpacity="0.3" />
+                <stop offset="0.72" stopColor="#a78bfa" stopOpacity="0.18" />
                 <stop offset="1" stopColor="#b48cff" stopOpacity="0" />
               </radialGradient>
               <linearGradient id="flare-ray" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0" stopColor="#ffffff" stopOpacity="0.55" />
+                <stop offset="0" stopColor="#c4b5fd" stopOpacity="0.4" />
                 <stop offset="1" stopColor="#d9c7ff" stopOpacity="0" />
               </linearGradient>
               <linearGradient id="flare-edge" gradientUnits="userSpaceOnUse" x1="0" y1="18" x2="0" y2="455">
@@ -198,7 +198,7 @@ export function LightFlare() {
             ))}
           </svg>
 
-          <div className="absolute left-[550px] top-[130px] h-[300px] w-[100px] animate-breathe bg-[radial-gradient(closest-side,rgb(255_255_255/0.85),transparent)] motion-reduce:animate-none" />
+          <div className="absolute left-[550px] top-[130px] h-[300px] w-[100px] animate-breathe bg-[radial-gradient(closest-side,rgb(221_214_254/0.28),transparent)] motion-reduce:animate-none" />
 
           {sparks.map(({ path, duration, delay }) => (
             <span
