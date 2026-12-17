@@ -36,7 +36,7 @@ export function TestimonialCard({ testimonial, isActive, onSelect }: Testimonial
       <span className="pointer-events-none absolute inset-0 bg-[linear-gradient(125deg,rgb(255_255_255/0.08),transparent_42%)]" />
       <span
         className={cn(
-          "pointer-events-none absolute inset-0 bg-[radial-gradient(95%_80%_at_50%_-8%,rgb(221_214_254/0.36),rgb(139_92_246/0.17)_50%,transparent)] before:absolute before:inset-x-3 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-violet-100 before:to-transparent transition-opacity duration-700",
+          "pointer-events-none absolute inset-0 bg-[radial-gradient(95%_80%_at_50%_-8%,rgb(139_92_246/0.36),rgb(109_40_217/0.16)_50%,transparent)] before:absolute before:inset-x-3 before:top-0 before:h-px before:bg-gradient-to-r before:from-transparent before:via-violet-300/70 before:to-transparent transition-opacity duration-700",
           isActive ? "opacity-100" : "opacity-0",
         )}
       />
