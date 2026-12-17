@@ -53,9 +53,9 @@
     transparent,
     color-mix(in srgb, var(--color-light) 3%, transparent) 4deg,
     color-mix(in srgb, var(--color-light) 10%, transparent) 9deg,
-    color-mix(in srgb, var(--color-light) 19%, transparent) 16deg,
-    color-mix(in srgb, var(--color-light) 27%, transparent) 28deg,
-    color-mix(in srgb, var(--color-light) 19%, transparent) 40deg,
+    rgb(183 160 255 / 0.18) 16deg,
+    rgb(206 190 255 / 0.25) 28deg,
+    rgb(183 160 255 / 0.18) 40deg,
     color-mix(in srgb, var(--color-light) 10%, transparent) 47deg,
     color-mix(in srgb, var(--color-light) 3%, transparent) 52deg,
     transparent 56deg
