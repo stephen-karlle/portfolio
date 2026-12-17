@@ -1,8 +1,46 @@
-export const projectsData = [
+export type Project = {
+  name: string;
+  type: string;
+  role: string;
+  summary: string;
+  description: string;
+  images: string[];
+  accent: string;
+  technologies: string[];
+  tags: string[];
+  features: string[];
+  isFeatured: boolean;
+  isDeployed: boolean;
+  isOnline: boolean;
+  createdAt: string;
+  link?: string;
+  hasCaseStudy?: boolean;
+};
+
+export const projectsData: Project[] = [
+  {
+    name: "Astral Payroll",
+    type: "Personal Project",
+    role: "Full-Stack Developer",
+    summary: "Payroll for companies in the Philippines, from hours worked to payslips.",
+    accent: "#f97316",
+    images: ["/images/projects/astral/landing.webp"],
+    technologies: ["Next.js 16", "React 19", "TypeScript", "TailwindCSS 4", "TanStack Query", "Zod", "Base UI", "NestJS 12", "Drizzle", "PostgreSQL", "better-auth", "Stripe", "Resend"],
+    tags: ["Payroll", "SaaS", "Case Study"],
+    features: [],
+    description: "Payroll for companies in the Philippines, made so the person running it always knows what to do next.",
+    isFeatured: true,
+    isDeployed: true,
+    isOnline: false,
+    createdAt: "2026",
+    hasCaseStudy: true,
+  },
   {
     name: "Swayed",
     type: "Freelance",
     role: "Full-Stack Developer",
+    summary: "A visual canvas where you connect AI tools to make videos, images and ads.",
+    accent: "#8b5cf6",
     images: [
       "https://res.cloudinary.com/dy5j494og/image/upload/v1780128250/swayed/Screenshot_2026-05-30_at_4.04.04_PM_uiahvk.png",
       "https://res.cloudinary.com/dy5j494og/image/upload/v1780128067/swayed/Screenshot_2026-05-30_at_4.00.57_PM_d31lrc.png",
@@ -27,12 +65,15 @@ export const projectsData = [
     description: "A web app AI-powered content creation platform with a node-based canvas where users connect 12+ AI tools into visual workflows — from face swaps and video enhancement to trend analysis and UGC ad generation — backed by a microservices architecture processing async AI jobs across multiple providers.",
     isFeatured: true,
     isDeployed: true,
+    isOnline: false,
     createdAt: "Jul 16th 2025",
   },
   {
     name: "CloudSmiles",
     type: "Freelance",
     role: "Full-Stack Developer",
+    summary: "Patients book the dentist, check their records and ask a chatbot.",
+    accent: "#84cc16",
     images: [
       "https://res.cloudinary.com/dy5j494og/image/upload/v1738159765/cloudsmiles/prdl0baifxpiidvtm53e.webp",
       "https://res.cloudinary.com/dy5j494og/image/upload/v1738159765/cloudsmiles/axgxymbhm87mwn2m6ysg.webp",
@@ -63,12 +104,15 @@ export const projectsData = [
     description: "A Web Application that allows patients to book an appointment, view their dental records, and chat with a chatbot assistant for dental questions.",
     isFeatured: true,
     isDeployed: true,
+    isOnline: false,
     createdAt: "Nov 26th 2024",
   },
   {
     name: "SkillSwap",
     type: "Personal Project",
     role: "Full-Stack Developer",
+    summary: "A social app where people trade skills with each other.",
+    accent: "#3b82f6",
     images: [
       "https://res.cloudinary.com/dy5j494og/image/upload/v1738151870/skillswap/nkb8u06fupesktnaf5hi.webp",
       "https://res.cloudinary.com/dy5j494og/image/upload/v1738151870/skillswap/ezvabbdmmrpaybc16aiv.webp",
@@ -93,12 +137,15 @@ export const projectsData = [
     description: "A social media platform that allows users to swap their skills with other users. Users can post their skills and message other users for skill exchange.",
     isFeatured: true,
     isDeployed: true,
+    isOnline: false,
     createdAt: "Sep 16th 2023",
   },
   {
     name: "DocuTrace",
     type: "Personal Project",
     role: "Full-Stack Developer",
+    summary: "Employees request documents, follow them and hear about every change.",
+    accent: "#ef4444",
     images: [
       "https://res.cloudinary.com/dueebthen/image/upload/v1738057014/works/ovwzw7elxx20o3xvyvha.png",
       "https://res.cloudinary.com/dy5j494og/image/upload/v1738146549/docutrace/zcclvbxqe4lpnrweepqc.webp",
@@ -119,12 +166,15 @@ export const projectsData = [
     description: "A cloud-based system that allows employees to track their documents, request for documents, and receive notifications for document updates.",
     isFeatured: false,
     isDeployed: true,
+    isOnline: false,
     createdAt: "Dec 3rd 2024",
   },
   {
     name: "Pampanga Tourista",
     type: "Commissioned Project",
     role: "Full-Stack Developer",
+    summary: "Find places to visit in Pampanga, read reviews and book a tour guide.",
+    accent: "#10b981",
     images: [
       "https://res.cloudinary.com/dy5j494og/image/upload/v1738145129/pampangatourista/ev0jqsnvpuhjq9tmga8m.webp",
       "https://res.cloudinary.com/dy5j494og/image/upload/v1738145132/pampangatourista/zlgfyrvpanhkzg0trjxu.webp",
@@ -146,12 +196,15 @@ export const projectsData = [
     description: "A web-based system that allows tourists to view tourist spots in Pampanga, view reviews, and book a tour guide.",
     isFeatured: false,
     isDeployed: true,
+    isOnline: false,
     createdAt: "Sep 12th 2024",
   },
   {
     name: "CerTrack",
     type: "Personal Project",
     role: "Full-Stack Developer",
+    summary: "Training records and certificates, from sign-up to the finished certificate.",
+    accent: "#f59e0b",
     images: [
       "https://res.cloudinary.com/dy5j494og/image/upload/v1738144047/certrack/ley5bues8m3zwdozg8bm.webp",
       "https://res.cloudinary.com/dy5j494og/image/upload/v1738143901/certrack/esoyu1rquwutzeje3kto.webp",
@@ -172,6 +225,7 @@ export const projectsData = [
     description: "A web-based system that allows users to track their certificates, request for certificates, and receive notifications for training updates.",
     isFeatured: false,
     isDeployed: true,
+    isOnline: false,
     createdAt: "Sep 1st 2024",
   },
 ]
