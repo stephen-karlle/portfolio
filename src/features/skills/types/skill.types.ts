@@ -12,6 +12,5 @@ export type SkillFolder = {
   title: string;
   description: string;
   icon: SkillIcon;
-  accent: string;
   skills: Skill[];
 };

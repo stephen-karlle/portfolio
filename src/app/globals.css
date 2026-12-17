@@ -44,6 +44,16 @@
   }
 }
 
+.stack-plate {
+  transform: matrix(0.87, 0.42, -0.87, 0.42, 0, 0);
+  box-shadow: 1.2px 1.2px 0 #39457a, 2.4px 2.4px 0 #2a345f, 3.6px 3.6px 0 #1c2445, 4.8px 4.8px 0 #0c1226;
+}
+
+.stack-plate-lit {
+  box-shadow: 1.2px 1.2px 0 #7c3aed, 2.4px 2.4px 0 #8b5cf6, 3.6px 3.6px 0 #a78bfa, 4.8px 4.8px 0 #ddd6fe,
+    24px 24px 90px 0 rgb(139 92 246 / 0.45);
+}
+
 @utility glow {
   background-image: radial-gradient(
     closest-side,
