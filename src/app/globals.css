@@ -47,6 +47,15 @@
   }
 }
 
+.panel-glow {
+  box-shadow:
+    inset 0 -2px 3px rgb(255 255 255 / 0.75),
+    inset 0 -8px 18px rgb(221 214 254 / 0.55),
+    inset 0 -24px 46px color-mix(in srgb, var(--color-light) 62%, transparent),
+    inset 0 -64px 90px color-mix(in srgb, var(--color-light-deep) 52%, transparent);
+  mask-image: linear-gradient(to bottom, transparent 58%, black 92%);
+}
+
 @utility glow {
   background-image: radial-gradient(
     closest-side,

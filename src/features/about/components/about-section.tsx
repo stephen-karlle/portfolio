@@ -4,11 +4,11 @@ import { motion } from "motion/react";
 
 import { BeamBorder } from "@/components/animations/beam-border";
 import { BlurFade } from "@/components/animations/blur-fade";
-import { Vignette } from "@/components/effects/vignette";
 import { UserIcon } from "@/components/icons";
 
 import { AboutPanels } from "./about-panels";
 import { AboutTabs } from "./about-tabs";
+import { PanelGlow } from "./shared/panel-glow";
 
 export function AboutSection() {
   return (
@@ -44,18 +44,18 @@ export function AboutSection() {
           animate={{ opacity: [0.7, 1, 0.7] }}
           transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
         />
-        <section className="min-h-[40rem] max-h-[40rem] md:min-h-[50rem] md:max-h-[50rem] h-full flex items-center justify-center w-full rounded-xl p-2 relative bg-primary">
+        <section className="min-h-[40rem] max-h-[40rem] md:min-h-[50rem] md:max-h-[50rem] h-full flex items-center justify-center w-full rounded-3xl p-2 relative bg-primary">
           <BeamBorder size={200} />
           <div className="hidden md:flex flex-col w-4 h-full items-end justify-center absolute left-4 z-20">
             {[1, 2, 3, 4].map((_, index) => (
               <span key={index} className="w-2 h-px bg-gray-500 rounded-full mb-2" />
             ))}
           </div>
-          <div className="border-1 border-gray-900 w-full h-full rounded-lg relative overflow-hidden bg-secondary flex flex-col items-center justify-center">
+          <div className="border-1 border-gray-900 w-full h-full rounded-2xl relative overflow-hidden bg-secondary flex flex-col items-center justify-center">
             <AboutTabs />
             <AboutPanels />
+            <PanelGlow />
           </div>
-          <Vignette bottom size="80" color=" from-primary to-transparent " className="w-[101%]" />
         </section>
       </BlurFade>
     </section>
