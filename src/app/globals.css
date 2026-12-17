@@ -17,8 +17,9 @@
   --animate-drift: drift 6s ease-in-out infinite;
   --animate-rise: rise 0.5s cubic-bezier(0.16, 1, 0.3, 1) backwards;
   --animate-lift-in: lift-in 0.45s cubic-bezier(0.16, 1, 0.3, 1) backwards;
-  --animate-light-up: light-up 0.8s cubic-bezier(0.16, 1, 0.3, 1) backwards;
-  --animate-flare-open: flare-open 1.3s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  --animate-flare-swell: flare-swell 7s ease-in-out infinite;
+  --animate-flare-sway: flare-sway 9s ease-in-out infinite;
+  --animate-hologram: hologram 6s ease-in-out infinite;
   --animate-breathe: breathe 5s ease-in-out infinite;
   --animate-spark: spark 5s linear infinite;
 }
@@ -37,9 +38,9 @@
 }
 
 @media (min-width: 64rem) {
-  .skill-board,
-  .skill-ground {
-    transform: rotate(25deg) rotateX(-45deg) rotateZ(-45deg);
+  .project-board,
+  .project-ground {
+    transform: matrix(0.8521, -0.1543, 0.4296, 0.752, 0, 0);
   }
 }
 
@@ -194,17 +195,27 @@ scrollbar-thumb:hover {
   }
 }
 
-@keyframes light-up {
-  from {
-    opacity: 0;
-    transform: translateY(26px);
+@keyframes flare-swell {
+  50% {
+    transform: scale(1.07, 1.04);
   }
 }
 
-@keyframes flare-open {
-  from {
-    opacity: 0;
-    transform: translateY(-60px) scaleX(0.35);
+@keyframes flare-sway {
+  0%, 100% {
+    transform: rotate(-5deg);
+  }
+  50% {
+    transform: rotate(5deg);
+  }
+}
+
+@keyframes hologram {
+  0%, 100% {
+    translate: 0 4px;
+  }
+  50% {
+    translate: 0 -12px;
   }
 }
 
