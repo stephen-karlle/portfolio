@@ -1,44 +1,39 @@
-  import { useEffect, useRef, useState } from "react";
-import { activeTabAtom, prevTabAtom } from "@stores/atom";
-import { useAtom, useSetAtom } from "jotai";
-import { informationsData } from "@data/informations";
-import { motion } from "framer-motion";
-import { cn } from "@lib/utils"
+import { useEffect, useRef, useState } from "react";
+import { useAtom } from "jotai";
+import { motion } from "motion/react";
 
-const Topbar = () => {
+import { cn } from "@/lib/utils";
 
+import { ABOUT_PANELS } from "../constants/about-panels";
+import { activePanelAtom } from "../stores/active-panel";
+
+export function AboutTabs() {
   const tabRefs = useRef<(HTMLButtonElement | null)[]>([]);
-  const setPrevTab = useSetAtom(prevTabAtom);
-  const [activeTab, setActiveTab ] = useAtom(activeTabAtom);
-  const [indicatorStyle, setIndicatorStyle] = useState({ left: 0});
+  const [activeTab, setActiveTab] = useAtom(activePanelAtom);
+  const [indicatorStyle, setIndicatorStyle] = useState({ left: 0 });
 
   useEffect(() => {
-    const activeIndex = informationsData.findIndex((tab) => tab.name === activeTab);
+    const activeIndex = ABOUT_PANELS.findIndex((tab) => tab.name === activeTab);
     const el = tabRefs.current[activeIndex];
     if (el) {
       const timeout = setTimeout(() => {
         const { offsetLeft } = el;
-        setIndicatorStyle({ left: offsetLeft});
+        setIndicatorStyle({ left: offsetLeft });
       }, 1);
       return () => clearTimeout(timeout);
     }
   }, [activeTab]);
 
-  const handleTabChange = (newTab: string) => {
-    setPrevTab(activeTab);
-    setActiveTab(newTab);
-  };
-
   return (
     <div className="w-full border-b border-gray-900 relative">
       <div className="flex items-center justify-around gap-2 px-4 py-2 w-full min-h-12 relative z-20 bg-transparent">
-        {informationsData.map((info, index) => {
+        {ABOUT_PANELS.map((info, index) => {
           const isActive = activeTab === info.name;
           return (
             <motion.button
               key={index}
               type="button"
-              onClick={() => handleTabChange(info.name)}
+              onClick={() => setActiveTab(info.name)}
               animate={{ width: isActive ? 160 : 40 }}
               transition={{ duration: 0.3, ease: "easeInOut" }}
               className="relative max-w-40 flex items-center justify-center text-white py-2 overflow-hidden cursor-pointer h-10 px-2 "
@@ -55,7 +50,7 @@ const Topbar = () => {
                     {
                       "stroke-gray-500": !isActive,
                       "stroke-gray-200": isActive,
-                    }
+                    },
                   )}
                 />
               </motion.div>
@@ -72,18 +67,19 @@ const Topbar = () => {
                 {info.name}
               </motion.span>
             </motion.button>
-
           );
         })}
       </div>
       <div className="flex items-center justify-around gap-2 px-4 py-2 w-full min-h-12 absolute z-10 top-0 left-0">
-        {informationsData.map((info, index) => {
+        {ABOUT_PANELS.map((info, index) => {
           const isActive = activeTab === info.name;
           return (
             <motion.button
               key={info.name}
               layoutId="dummy-tab"
-              ref={(el) => { tabRefs.current[index] = el; }}
+              ref={(el) => {
+                tabRefs.current[index] = el;
+              }}
               type="button"
               animate={{ width: isActive ? 160 : 40 }}
               transition={{ duration: 0 }}
@@ -92,7 +88,7 @@ const Topbar = () => {
             />
           );
         })}
-        {/* Glow */}
+
         <motion.div
           initial={false}
           layoutId="glow"
@@ -103,7 +99,7 @@ const Topbar = () => {
           }}
           transition={{ duration: 0.3, ease: "easeIn" }}
         />
-        {/* Flare */}
+
         <motion.div
           initial={false}
           layoutId="flare"
@@ -117,7 +113,4 @@ const Topbar = () => {
       </div>
     </div>
   );
-};
-
-export default Topbar;
-
+}
