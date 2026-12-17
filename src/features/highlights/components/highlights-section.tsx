@@ -1,6 +1,6 @@
 // "use client";
 
-// import Flux from "./flux";
+// import Flux from "@/features/highlights/components/flux-highlight";
 
 // const Highlights = () => {
 //   return (

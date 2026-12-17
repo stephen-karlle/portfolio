@@ -1,19 +1,19 @@
-"use client"
+"use client";
 
-import gsap from "gsap"
-import { useEffect, useRef } from "react"
+import { useEffect, useRef } from "react";
+import gsap from "gsap";
 
 type AstralProps = {
-  index: number
-}
+  index: number;
+};
 
-export default function Astral({ index }: AstralProps) {
-  const screenRef = useRef<HTMLDivElement>(null)
+export function Astral({ index }: AstralProps) {
+  const screenRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const screen = screenRef.current
+    const screen = screenRef.current;
 
-    if (!screen) return
+    if (!screen) return;
 
     const ctx = gsap.context(() => {
       gsap.set(screen, {
@@ -26,7 +26,7 @@ export default function Astral({ index }: AstralProps) {
         scale: 0.95,
         transformPerspective: 1800,
         transformOrigin: "center center",
-      })
+      });
 
       gsap.to(screen, {
         opacity: 1,
@@ -43,7 +43,7 @@ export default function Astral({ index }: AstralProps) {
           start: "top 82%",
           once: true,
         },
-      })
+      });
 
       gsap.to(screen, {
         y: -8,
@@ -52,11 +52,11 @@ export default function Astral({ index }: AstralProps) {
         yoyo: true,
         ease: "sine.inOut",
         delay: 1.4,
-      })
-    }, screen)
+      });
+    }, screen);
 
-    return () => ctx.revert()
-  }, [])
+    return () => ctx.revert();
+  }, []);
 
   return (
     <div
@@ -76,7 +76,6 @@ export default function Astral({ index }: AstralProps) {
         [transform-style:preserve-3d]
       "
     >
-      {/* FLOOR SHADOW */}
       <div
         className="
           pointer-events-none
@@ -94,7 +93,6 @@ export default function Astral({ index }: AstralProps) {
         }}
       />
 
-      {/* EXTRUSION */}
       <div
         className="
           absolute
@@ -137,7 +135,6 @@ export default function Astral({ index }: AstralProps) {
         }}
       />
 
-      {/* MAIN FRAME */}
       <div
         className="
           relative
@@ -152,7 +149,6 @@ export default function Astral({ index }: AstralProps) {
           transform: "translateZ(30px)",
         }}
       >
-        {/* BROWSER BAR */}
         <div
           className="
             absolute
@@ -194,7 +190,6 @@ export default function Astral({ index }: AstralProps) {
           </div>
         </div>
 
-        {/* PAYROLL APPLICATION */}
         <div
           className="
             relative
@@ -204,7 +199,6 @@ export default function Astral({ index }: AstralProps) {
             bg-[#070910]
           "
         >
-          {/* GLOW */}
           <div
             className="
               absolute
@@ -221,7 +215,6 @@ export default function Astral({ index }: AstralProps) {
 
           <div className="absolute inset-0 p-3 sm:p-5 pt-9 sm:pt-12">
             <div className="flex h-full gap-2 sm:gap-4">
-              {/* SIDEBAR */}
               <aside
                 className="
                   w-9
@@ -256,9 +249,7 @@ export default function Astral({ index }: AstralProps) {
                 </div>
               </aside>
 
-              {/* MAIN */}
               <main className="flex-1 min-w-0">
-                {/* HEADER */}
                 <div className="flex items-start justify-between">
                   <div>
                     <div className="h-2 sm:h-2.5 w-20 sm:w-32 rounded-full bg-gray-700" />
@@ -287,14 +278,12 @@ export default function Astral({ index }: AstralProps) {
                   </div>
                 </div>
 
-                {/* PAYROLL STATS */}
                 <div className="grid grid-cols-3 gap-1.5 sm:gap-2.5 mt-4 sm:mt-6">
                   <PayrollStat />
                   <PayrollStat />
                   <PayrollStat />
                 </div>
 
-                {/* PAYROLL OVERVIEW */}
                 <div
                   className="
                     mt-2
@@ -305,7 +294,6 @@ export default function Astral({ index }: AstralProps) {
                     sm:gap-3
                   "
                 >
-                  {/* CHART */}
                   <div
                     className="
                       rounded-lg
@@ -345,7 +333,6 @@ export default function Astral({ index }: AstralProps) {
                     </div>
                   </div>
 
-                  {/* PAYROLL SUMMARY */}
                   <div
                     className="
                       rounded-lg
@@ -366,7 +353,6 @@ export default function Astral({ index }: AstralProps) {
                   </div>
                 </div>
 
-                {/* EMPLOYEE PAYROLL */}
                 <div
                   className="
                     mt-2
@@ -404,7 +390,6 @@ export default function Astral({ index }: AstralProps) {
             </div>
           </div>
 
-          {/* SHINE */}
           <div
             className="
               pointer-events-none
@@ -417,7 +402,6 @@ export default function Astral({ index }: AstralProps) {
             "
           />
 
-          {/* VIGNETTE */}
           <div
             className="
               pointer-events-none
@@ -431,7 +415,6 @@ export default function Astral({ index }: AstralProps) {
           />
         </div>
 
-        {/* FRAME GLOW */}
         <div
           className="
             pointer-events-none
@@ -445,7 +428,6 @@ export default function Astral({ index }: AstralProps) {
         />
       </div>
 
-      {/* FLOATING PAYROLL LABEL */}
       <div
         data-floating
         className="
@@ -468,12 +450,9 @@ export default function Astral({ index }: AstralProps) {
           shadow-2xl
         "
       >
-        <span className="text-[7px] sm:text-[9px] font-mono text-gray-500 whitespace-nowrap">
-          PAYROLL MANAGEMENT
-        </span>
+        <span className="text-[7px] sm:text-[9px] font-mono text-gray-500 whitespace-nowrap">PAYROLL MANAGEMENT</span>
       </div>
 
-      {/* FLOATING RESULT */}
       <div
         data-floating
         className="
@@ -496,12 +475,9 @@ export default function Astral({ index }: AstralProps) {
           shadow-2xl
         "
       >
-        <span className="text-[7px] sm:text-[9px] text-gray-500 whitespace-nowrap">
-          PAYROLL · EMPLOYEES · REPORTS
-        </span>
+        <span className="text-[7px] sm:text-[9px] text-gray-500 whitespace-nowrap">PAYROLL · EMPLOYEES · REPORTS</span>
       </div>
 
-      {/* FLOATING SQUARE */}
       <div
         data-floating
         className="
@@ -523,7 +499,6 @@ export default function Astral({ index }: AstralProps) {
         "
       />
 
-      {/* FLOATING DOT */}
       <div
         data-floating
         className="
@@ -542,7 +517,7 @@ export default function Astral({ index }: AstralProps) {
         "
       />
     </div>
-  )
+  );
 }
 
 function SidebarItem({ active = false }: { active?: boolean }) {
@@ -553,11 +528,7 @@ function SidebarItem({ active = false }: { active?: boolean }) {
           w-2
           h-2
           rounded
-          ${
-            active
-              ? "bg-violet-400/60"
-              : "bg-gray-800"
-          }
+          ${active ? "bg-violet-400/60" : "bg-gray-800"}
         `}
       />
 
@@ -567,15 +538,11 @@ function SidebarItem({ active = false }: { active?: boolean }) {
           sm:block
           h-1
           rounded-full
-          ${
-            active
-              ? "w-8 bg-gray-700"
-              : "w-6 bg-gray-900"
-          }
+          ${active ? "w-8 bg-gray-700" : "w-6 bg-gray-900"}
         `}
       />
     </div>
-  )
+  );
 }
 
 function PayrollStat() {
@@ -596,7 +563,7 @@ function PayrollStat() {
 
       <div className="mt-1 h-0.5 sm:h-1 w-6 sm:w-10 rounded-full bg-gray-900" />
     </div>
-  )
+  );
 }
 
 function SummaryRow() {
@@ -606,7 +573,7 @@ function SummaryRow() {
 
       <div className="h-1 sm:h-1.5 w-7 sm:w-10 rounded-full bg-violet-500/25" />
     </div>
-  )
+  );
 }
 
 function ChartBar({ height }: { height: string }) {
@@ -619,7 +586,7 @@ function ChartBar({ height }: { height: string }) {
       "
       style={{ height }}
     />
-  )
+  );
 }
 
 function EmployeeRow({ active = false }: { active?: boolean }) {
@@ -647,11 +614,7 @@ function EmployeeRow({ active = false }: { active?: boolean }) {
             sm:h-6
             rounded-full
             border
-            ${
-              active
-                ? "border-violet-500/20 bg-violet-500/10"
-                : "border-gray-800 bg-gray-900"
-            }
+            ${active ? "border-violet-500/20 bg-violet-500/10" : "border-gray-800 bg-gray-900"}
           `}
         />
 
@@ -672,14 +635,10 @@ function EmployeeRow({ active = false }: { active?: boolean }) {
             w-2
             h-2
             rounded-full
-            ${
-              active
-                ? "bg-violet-400/50"
-                : "bg-gray-800"
-            }
+            ${active ? "bg-violet-400/50" : "bg-gray-800"}
           `}
         />
       </div>
     </div>
-  )
+  );
 }

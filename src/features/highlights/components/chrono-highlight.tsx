@@ -1,19 +1,19 @@
-"use client"
+"use client";
 
-import gsap from "gsap"
-import { useEffect, useRef } from "react"
+import { useEffect, useRef } from "react";
+import gsap from "gsap";
 
 type ChronoProps = {
-  index: number
-}
+  index: number;
+};
 
-export default function Chrono({ index }: ChronoProps) {
-  const screenRef = useRef<HTMLDivElement>(null)
+export function Chrono({ index }: ChronoProps) {
+  const screenRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const screen = screenRef.current
+    const screen = screenRef.current;
 
-    if (!screen) return
+    if (!screen) return;
 
     const ctx = gsap.context(() => {
       gsap.set(screen, {
@@ -26,7 +26,7 @@ export default function Chrono({ index }: ChronoProps) {
         scale: 0.94,
         transformPerspective: 1800,
         transformOrigin: "center center",
-      })
+      });
 
       gsap.to(screen, {
         x: 0,
@@ -42,7 +42,7 @@ export default function Chrono({ index }: ChronoProps) {
           start: "top 82%",
           once: true,
         },
-      })
+      });
 
       gsap.to(screen, {
         y: -6,
@@ -51,11 +51,11 @@ export default function Chrono({ index }: ChronoProps) {
         yoyo: true,
         ease: "sine.inOut",
         delay: 1.3,
-      })
-    }, screen)
+      });
+    }, screen);
 
-    return () => ctx.revert()
-  }, [])
+    return () => ctx.revert();
+  }, []);
 
   return (
     <div
@@ -75,7 +75,6 @@ export default function Chrono({ index }: ChronoProps) {
         [transform-style:preserve-3d]
       "
     >
-      {/* Shadow */}
       <div
         className="
           pointer-events-none
@@ -93,7 +92,6 @@ export default function Chrono({ index }: ChronoProps) {
         }}
       />
 
-      {/* Back extrusion */}
       <div
         className="
           absolute
@@ -108,7 +106,6 @@ export default function Chrono({ index }: ChronoProps) {
         }}
       />
 
-      {/* Middle extrusion */}
       <div
         className="
           absolute
@@ -123,7 +120,6 @@ export default function Chrono({ index }: ChronoProps) {
         }}
       />
 
-      {/* Front extrusion */}
       <div
         className="
           absolute
@@ -138,7 +134,6 @@ export default function Chrono({ index }: ChronoProps) {
         }}
       />
 
-      {/* Main frame */}
       <div
         className="
           relative
@@ -153,7 +148,6 @@ export default function Chrono({ index }: ChronoProps) {
           transform: "translateZ(30px)",
         }}
       >
-        {/* Browser */}
         <div
           className="
             absolute
@@ -195,7 +189,6 @@ export default function Chrono({ index }: ChronoProps) {
           </div>
         </div>
 
-        {/* Application */}
         <div
           className="
             relative
@@ -205,7 +198,6 @@ export default function Chrono({ index }: ChronoProps) {
             bg-[#070910]
           "
         >
-          {/* Ambient glow */}
           <div
             className="
               absolute
@@ -223,7 +215,6 @@ export default function Chrono({ index }: ChronoProps) {
 
           <div className="absolute inset-0 p-3 sm:p-5 pt-9 sm:pt-12">
             <div className="flex h-full gap-2 sm:gap-4">
-              {/* Sidebar */}
               <aside
                 className="
                   w-10
@@ -236,7 +227,6 @@ export default function Chrono({ index }: ChronoProps) {
                   sm:pr-3
                 "
               >
-                {/* Logo */}
                 <div
                   className="
                     w-5
@@ -250,7 +240,6 @@ export default function Chrono({ index }: ChronoProps) {
                   "
                 />
 
-                {/* Navigation */}
                 <div className="mt-5 sm:mt-7 space-y-3">
                   <div className="flex items-center gap-2">
                     <div className="w-2 h-2 rounded bg-blue-400/50" />
@@ -274,9 +263,7 @@ export default function Chrono({ index }: ChronoProps) {
                 </div>
               </aside>
 
-              {/* Main content */}
               <main className="flex-1 min-w-0">
-                {/* Header */}
                 <div className="flex items-center justify-between">
                   <div>
                     <div className="h-2 sm:h-2.5 w-20 sm:w-32 rounded-full bg-gray-700" />
@@ -289,9 +276,7 @@ export default function Chrono({ index }: ChronoProps) {
                   </div>
                 </div>
 
-                {/* Board */}
                 <div className="grid grid-cols-3 gap-2 sm:gap-3 mt-5 sm:mt-7 h-[72%]">
-                  {/* To Do */}
                   <div className="rounded-lg border border-gray-800 bg-gray-900/30 p-2 sm:p-3">
                     <div className="flex items-center justify-between">
                       <div className="h-1 sm:h-1.5 w-10 sm:w-16 rounded-full bg-gray-700" />
@@ -305,7 +290,6 @@ export default function Chrono({ index }: ChronoProps) {
                     </div>
                   </div>
 
-                  {/* In Progress */}
                   <div className="rounded-lg border border-gray-800 bg-gray-900/30 p-2 sm:p-3">
                     <div className="flex items-center justify-between">
                       <div className="h-1 sm:h-1.5 w-12 sm:w-20 rounded-full bg-gray-700" />
@@ -318,7 +302,6 @@ export default function Chrono({ index }: ChronoProps) {
                     </div>
                   </div>
 
-                  {/* Done */}
                   <div className="rounded-lg border border-gray-800 bg-gray-900/30 p-2 sm:p-3">
                     <div className="flex items-center justify-between">
                       <div className="h-1 sm:h-1.5 w-8 sm:w-14 rounded-full bg-gray-700" />
@@ -335,7 +318,6 @@ export default function Chrono({ index }: ChronoProps) {
             </div>
           </div>
 
-          {/* Shine */}
           <div
             className="
               pointer-events-none
@@ -348,7 +330,6 @@ export default function Chrono({ index }: ChronoProps) {
             "
           />
 
-          {/* Vignette */}
           <div
             className="
               pointer-events-none
@@ -362,7 +343,6 @@ export default function Chrono({ index }: ChronoProps) {
           />
         </div>
 
-        {/* Frame glow */}
         <div
           className="
             pointer-events-none
@@ -376,7 +356,6 @@ export default function Chrono({ index }: ChronoProps) {
         />
       </div>
 
-      {/* Floating Jira-style label */}
       <div
         data-floating
         className="
@@ -399,12 +378,9 @@ export default function Chrono({ index }: ChronoProps) {
           shadow-2xl
         "
       >
-        <span className="text-[7px] sm:text-[9px] font-mono text-gray-500 whitespace-nowrap">
-          PROJECT MANAGEMENT
-        </span>
+        <span className="text-[7px] sm:text-[9px] font-mono text-gray-500 whitespace-nowrap">PROJECT MANAGEMENT</span>
       </div>
 
-      {/* Floating result */}
       <div
         data-floating
         className="
@@ -427,12 +403,9 @@ export default function Chrono({ index }: ChronoProps) {
           shadow-2xl
         "
       >
-        <span className="text-[7px] sm:text-[9px] text-gray-500 whitespace-nowrap">
-          TASKS · SPRINTS · TEAMS
-        </span>
+        <span className="text-[7px] sm:text-[9px] text-gray-500 whitespace-nowrap">TASKS · SPRINTS · TEAMS</span>
       </div>
 
-      {/* Floating square */}
       <div
         data-floating
         className="
@@ -454,7 +427,6 @@ export default function Chrono({ index }: ChronoProps) {
         "
       />
 
-      {/* Floating dot */}
       <div
         data-floating
         className="
@@ -473,16 +445,10 @@ export default function Chrono({ index }: ChronoProps) {
         "
       />
     </div>
-  )
+  );
 }
 
-function TaskCard({
-  active = false,
-  done = false,
-}: {
-  active?: boolean
-  done?: boolean
-}) {
+function TaskCard({ active = false, done = false }: { active?: boolean; done?: boolean }) {
   return (
     <div
       className="
@@ -499,16 +465,12 @@ function TaskCard({
       <div className="mt-2 flex items-center justify-between">
         <div
           className={`w-1.5 h-1.5 rounded-full ${
-            done
-              ? "bg-emerald-400/50"
-              : active
-                ? "bg-blue-400/50"
-                : "bg-gray-800"
+            done ? "bg-emerald-400/50" : active ? "bg-blue-400/50" : "bg-gray-800"
           }`}
         />
 
         <div className="w-3 h-1 rounded-full bg-gray-900" />
       </div>
     </div>
-  )
+  );
 }

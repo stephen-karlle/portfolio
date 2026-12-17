@@ -1,36 +1,30 @@
-"use client"
+"use client";
 
-import gsap from "gsap"
-import { ScrollTrigger } from "gsap/ScrollTrigger"
-import { useLayoutEffect, useRef } from "react"
-import { motion } from "motion/react"
+import { useLayoutEffect, useRef } from "react";
+import gsap from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
+import { motion } from "motion/react";
 
-gsap.registerPlugin(ScrollTrigger)
+gsap.registerPlugin(ScrollTrigger);
 
-const Blink = () => {
-  const itemRef = useRef<HTMLDivElement>(null)
+export function Blink() {
+  const itemRef = useRef<HTMLDivElement>(null);
 
   useLayoutEffect(() => {
-    const item = itemRef.current
+    const item = itemRef.current;
 
-    if (!item) return
+    if (!item) return;
 
     const ctx = gsap.context(() => {
-      const screen = item.querySelector("[data-screen]") as HTMLElement | null
-      const connector = item.querySelector(
-        "[data-connector]",
-      ) as HTMLElement | null
-      const node = item.querySelector("[data-node]") as HTMLElement | null
-      const floating = gsap.utils.toArray<HTMLElement>(
-        "[data-floating]",
-        item,
-      )
+      const screen = item.querySelector("[data-screen]") as HTMLElement | null;
+      const connector = item.querySelector("[data-connector]") as HTMLElement | null;
+      const node = item.querySelector("[data-node]") as HTMLElement | null;
+      const floating = gsap.utils.toArray<HTMLElement>("[data-floating]", item);
 
-      if (!screen) return
+      if (!screen) return;
 
-      const direction = -1
+      const direction = -1;
 
-      // Initial state
       gsap.set(screen, {
         opacity: 1,
         x: direction * 70,
@@ -41,28 +35,27 @@ const Blink = () => {
         scale: 0.94,
         transformPerspective: 1800,
         transformOrigin: "center center",
-      })
+      });
 
       if (connector) {
         gsap.set(connector, {
           scaleX: 0,
           transformOrigin: "right center",
-        })
+        });
       }
 
       if (node) {
         gsap.set(node, {
           opacity: 0,
           scale: 0.4,
-        })
+        });
       }
 
       gsap.set(floating, {
         opacity: 0,
         scale: 0.75,
-      })
+      });
 
-      // Entrance
       const timeline = gsap.timeline({
         scrollTrigger: {
           trigger: item,
@@ -70,7 +63,7 @@ const Blink = () => {
           once: true,
           invalidateOnRefresh: true,
         },
-      })
+      });
 
       timeline.to(
         screen,
@@ -86,7 +79,7 @@ const Blink = () => {
           ease: "expo.out",
         },
         0,
-      )
+      );
 
       if (connector) {
         timeline.to(
@@ -97,7 +90,7 @@ const Blink = () => {
             ease: "power3.out",
           },
           0.3,
-        )
+        );
       }
 
       if (node) {
@@ -110,7 +103,7 @@ const Blink = () => {
             ease: "back.out(2)",
           },
           0.38,
-        )
+        );
       }
 
       timeline.to(
@@ -123,9 +116,8 @@ const Blink = () => {
           ease: "back.out(1.7)",
         },
         0.48,
-      )
+      );
 
-      // Screen floating
       gsap.to(screen, {
         y: -6,
         duration: 3.8,
@@ -133,9 +125,8 @@ const Blink = () => {
         yoyo: true,
         ease: "sine.inOut",
         delay: 1.5,
-      })
+      });
 
-      // Floating elements
       floating.forEach((element, index) => {
         gsap.to(element, {
           y: index % 2 === 0 ? -5 : 5,
@@ -145,10 +136,9 @@ const Blink = () => {
           yoyo: true,
           ease: "sine.inOut",
           delay: index * 0.15,
-        })
-      })
+        });
+      });
 
-      // Hover
       const handleEnter = () => {
         gsap.to(screen, {
           scale: 1.025,
@@ -157,7 +147,7 @@ const Blink = () => {
           duration: 0.55,
           ease: "power3.out",
           overwrite: "auto",
-        })
+        });
 
         gsap.to(floating, {
           y: "-=4",
@@ -165,8 +155,8 @@ const Blink = () => {
           stagger: 0.04,
           ease: "power2.out",
           overwrite: false,
-        })
-      }
+        });
+      };
 
       const handleLeave = () => {
         gsap.to(screen, {
@@ -176,24 +166,24 @@ const Blink = () => {
           duration: 0.65,
           ease: "power3.out",
           overwrite: "auto",
-        })
-      }
+        });
+      };
 
-      item.addEventListener("mouseenter", handleEnter)
-      item.addEventListener("mouseleave", handleLeave)
+      item.addEventListener("mouseenter", handleEnter);
+      item.addEventListener("mouseleave", handleLeave);
 
       return () => {
-        item.removeEventListener("mouseenter", handleEnter)
-        item.removeEventListener("mouseleave", handleLeave)
-      }
-    }, item)
+        item.removeEventListener("mouseenter", handleEnter);
+        item.removeEventListener("mouseleave", handleLeave);
+      };
+    }, item);
 
     requestAnimationFrame(() => {
-      ScrollTrigger.refresh()
-    })
+      ScrollTrigger.refresh();
+    });
 
-    return () => ctx.revert()
-  }, [])
+    return () => ctx.revert();
+  }, []);
 
   return (
     <div
@@ -207,7 +197,6 @@ const Blink = () => {
         [transform-style:preserve-3d]
       "
     >
-      {/* Center Node */}
       <div
         data-node
         className="
@@ -249,7 +238,6 @@ const Blink = () => {
         </div>
       </div>
 
-      {/* Connector */}
       <div
         data-connector
         className="
@@ -277,7 +265,6 @@ const Blink = () => {
         />
       </div>
 
-      {/* Screen */}
       <div
         data-screen
         className="
@@ -294,7 +281,6 @@ const Blink = () => {
           [transform-style:preserve-3d]
         "
       >
-        {/* Shadow */}
         <div
           className="
             pointer-events-none
@@ -312,7 +298,6 @@ const Blink = () => {
           }}
         />
 
-        {/* Back extrusion */}
         <div
           className="
             absolute
@@ -355,7 +340,6 @@ const Blink = () => {
           }}
         />
 
-        {/* Main Frame */}
         <div
           className="
             relative
@@ -370,7 +354,6 @@ const Blink = () => {
             transform: "translateZ(30px)",
           }}
         >
-          {/* Browser */}
           <div
             className="
               absolute
@@ -412,7 +395,6 @@ const Blink = () => {
             </div>
           </div>
 
-          {/* Blink Application */}
           <div
             className="
               relative
@@ -422,7 +404,6 @@ const Blink = () => {
               bg-[#070910]
             "
           >
-            {/* Glow */}
             <div
               className="
                 absolute
@@ -440,7 +421,6 @@ const Blink = () => {
 
             <div className="absolute inset-0 p-4 sm:p-7 pt-10 sm:pt-14">
               <div className="flex h-full gap-4 sm:gap-7">
-                {/* Sidebar */}
                 <div className="w-8 sm:w-14 shrink-0">
                   <div
                     className="
@@ -468,9 +448,7 @@ const Blink = () => {
                   </div>
                 </div>
 
-                {/* Main */}
                 <div className="flex-1 min-w-0">
-                  {/* Header */}
                   <div className="flex items-start justify-between">
                     <div>
                       <div className="h-2 sm:h-2.5 w-24 sm:w-36 rounded-full bg-gray-700" />
@@ -480,7 +458,6 @@ const Blink = () => {
                     <div className="w-7 h-7 sm:w-9 sm:h-9 rounded-full border border-gray-800 bg-gray-900" />
                   </div>
 
-                  {/* Report cards */}
                   <div className="grid grid-cols-2 gap-2 sm:gap-3 mt-6 sm:mt-8">
                     <div
                       className="
@@ -515,7 +492,6 @@ const Blink = () => {
                     </div>
                   </div>
 
-                  {/* Reports */}
                   <div
                     className="
                       mt-3
@@ -564,7 +540,6 @@ const Blink = () => {
               </div>
             </div>
 
-            {/* Shine */}
             <div
               className="
                 pointer-events-none
@@ -577,7 +552,6 @@ const Blink = () => {
               "
             />
 
-            {/* Vignette */}
             <div
               className="
                 pointer-events-none
@@ -591,7 +565,6 @@ const Blink = () => {
             />
           </div>
 
-          {/* Frame glow */}
           <div
             className="
               pointer-events-none
@@ -605,7 +578,6 @@ const Blink = () => {
           />
         </div>
 
-        {/* Floating technology */}
         <div
           data-floating
           className="
@@ -628,12 +600,9 @@ const Blink = () => {
             shadow-2xl
           "
         >
-          <span className="text-[7px] sm:text-[9px] font-mono text-gray-500">
-            Next.js
-          </span>
+          <span className="text-[7px] sm:text-[9px] font-mono text-gray-500">Next.js</span>
         </div>
 
-        {/* Floating result */}
         <div
           data-floating
           className="
@@ -656,12 +625,9 @@ const Blink = () => {
             shadow-2xl
           "
         >
-          <span className="text-[7px] sm:text-[9px] text-gray-500 whitespace-nowrap">
-            Secure reporting system
-          </span>
+          <span className="text-[7px] sm:text-[9px] text-gray-500 whitespace-nowrap">Secure reporting system</span>
         </div>
 
-        {/* Floating square */}
         <div
           data-floating
           className="
@@ -683,7 +649,6 @@ const Blink = () => {
           "
         />
 
-        {/* Floating dot */}
         <div
           data-floating
           className="
@@ -703,7 +668,6 @@ const Blink = () => {
         />
       </div>
 
-      {/* Desktop Story */}
       <motion.div
         initial={{
           opacity: 0,
@@ -735,21 +699,14 @@ const Blink = () => {
           lg:w-[30%]
         "
       >
-        <span className="text-[10px] font-mono tracking-[0.3em] text-violet-400">
-          01
-        </span>
+        <span className="text-[10px] font-mono tracking-[0.3em] text-violet-400">01</span>
 
-        <p className="mt-2 text-[10px] uppercase tracking-[0.18em] text-gray-600">
-          Product · Security
-        </p>
+        <p className="mt-2 text-[10px] uppercase tracking-[0.18em] text-gray-600">Product · Security</p>
 
-        <h3 className="mt-2 text-xl lg:text-2xl font-semibold tracking-tight text-gray-100">
-          Blink
-        </h3>
+        <h3 className="mt-2 text-xl lg:text-2xl font-semibold tracking-tight text-gray-100">Blink</h3>
 
         <p className="mt-3 max-w-xs text-sm leading-relaxed text-gray-400">
-          A secure whistleblowing platform designed to make reporting
-          sensitive issues simple, private, and accessible.
+          A secure whistleblowing platform designed to make reporting sensitive issues simple, private, and accessible.
         </p>
 
         <div className="mt-4 flex gap-1.5 flex-wrap">
@@ -773,12 +730,9 @@ const Blink = () => {
           ))}
         </div>
 
-        <p className="mt-3 text-[10px] text-violet-400/80">
-          Whistleblowing & reporting platform
-        </p>
+        <p className="mt-3 text-[10px] text-violet-400/80">Whistleblowing & reporting platform</p>
       </motion.div>
 
-      {/* Mobile Story */}
       <motion.div
         initial={{
           opacity: 0,
@@ -808,22 +762,15 @@ const Blink = () => {
       >
         <div className="border-l border-violet-500/30 pl-4">
           <div className="flex items-center gap-2">
-            <span className="text-[10px] font-mono text-violet-400">
-              01
-            </span>
+            <span className="text-[10px] font-mono text-violet-400">01</span>
 
-            <span className="text-[8px] uppercase tracking-[0.16em] text-gray-600">
-              Product · Security
-            </span>
+            <span className="text-[8px] uppercase tracking-[0.16em] text-gray-600">Product · Security</span>
           </div>
 
-          <h3 className="mt-1 text-lg font-semibold text-gray-100">
-            Blink
-          </h3>
+          <h3 className="mt-1 text-lg font-semibold text-gray-100">Blink</h3>
 
           <p className="mt-2 text-xs leading-relaxed text-gray-500 max-w-md">
-            A secure whistleblowing platform designed around privacy,
-            accessibility, and straightforward reporting.
+            A secure whistleblowing platform designed around privacy, accessibility, and straightforward reporting.
           </p>
 
           <div className="mt-3 flex gap-1.5 flex-wrap">
@@ -847,13 +794,9 @@ const Blink = () => {
             ))}
           </div>
 
-          <p className="mt-2 text-[9px] text-violet-400/70">
-            Whistleblowing & reporting platform
-          </p>
+          <p className="mt-2 text-[9px] text-violet-400/70">Whistleblowing & reporting platform</p>
         </div>
       </motion.div>
     </div>
-  )
+  );
 }
-
-export default Blink
