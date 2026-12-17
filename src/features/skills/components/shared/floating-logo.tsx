@@ -22,7 +22,7 @@ export function FloatingLogo({
   order,
   isNear,
 }: FloatingLogoProps) {
-  const { x, y, depth } = place;
+  const { x, y, depth, opacity } = place;
   const shift = SMALLEST_SHIFT + depth * DEPTH_SHIFT;
   const size = SMALLEST_LOGO + depth * DEPTH_GROWTH;
 
@@ -31,12 +31,13 @@ export function FloatingLogo({
       aria-hidden={!isNear}
       className={cn(
         "absolute left-1/2 top-1/2 h-0 w-0 transition-[transform,opacity] duration-1000 ease-[cubic-bezier(0.22,1,0.36,1)] motion-reduce:transition-none",
-        isNear ? "opacity-100" : "pointer-events-none opacity-[0.07]",
+        !isNear && "pointer-events-none",
       )}
       style={{
         transform: `translate(calc(${x} * var(--spread-x)), calc(${y} * var(--spread-y))) scale(${isNear ? 1 : 0.7})`,
         transitionDelay: isNear ? `${order * 35}ms` : "0ms",
         zIndex: Math.round(depth * 10),
+        opacity,
       }}
     >
       <div style={{ transform: `translate(calc(var(--mouse-x) * ${shift}px), calc(var(--mouse-y) * ${shift}px))` }}>

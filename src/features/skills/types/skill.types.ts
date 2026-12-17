@@ -20,4 +20,5 @@ export type LogoPlace = {
   x: number;
   y: number;
   depth: number;
+  opacity: number;
 };
