@@ -1,7 +1,7 @@
 "use client";
 
 import { RefObject } from "react";
-import { useScroll } from "@hooks/useScroll";
+import { useHasScrolled } from "@hooks/useHasScrolled";
 import { LOGO } from "@constants/images";
 import { cn } from "@/lib/utils";
 import { useAtomValue } from "jotai";
@@ -18,8 +18,7 @@ type NavbarProps = {
 const NAV_LINKS = ["home", "skills", "projects", "about", "testimonials"] as const;
 
 const Navbar = ({ scrollRef }: NavbarProps) => {
-  const { y } = useScroll(scrollRef);
-  const hasScrolled = y > 30;
+  const hasScrolled = useHasScrolled(scrollRef, 30);
   const lightboxOpen = useAtomValue(lightboxOpenAtom);
 
   const handleNavigate = (id: string) => {
@@ -43,7 +42,7 @@ const Navbar = ({ scrollRef }: NavbarProps) => {
           ? "opacity-0 pointer-events-none transition-none"
           : "transition-all duration-500 ease-in-out",
         hasScrolled
-          ? "top-2 bg-primary/70 backdrop-blur-md border border-white/[0.06]"
+          ? "top-2 bg-primary border border-white/[0.06]"
           : "top-0"
       )}
     >

@@ -40,15 +40,13 @@ const TestimonialSlide = ({ testimonial, active }: TestimonialSlideProps) => {
         {active && (
           <>
             <motion.div
-              className="pointer-events-none absolute -top-32 left-1/2 -translate-x-1/2 w-40 h-72 blur-[60px] bg-violet-500/25"
-              style={{ borderRadius: "50% / 30%" }}
+              className="pointer-events-none absolute -top-44 left-1/2 -translate-x-1/2 w-72 h-96 glow [--glow:rgb(139_92_246/0.38)]"
               initial={{ opacity: 0, scaleX: 0.5 }}
               animate={{ opacity: 1, scaleX: 1 }}
               transition={{ duration: 0.6, ease: "easeOut" }}
             />
             <motion.div
-              className="pointer-events-none absolute -top-10 left-1/2 -translate-x-1/2 w-24 h-48 blur-[40px] bg-violet-400/15"
-              style={{ borderRadius: "50% / 20%" }}
+              className="pointer-events-none absolute -top-20 left-1/2 -translate-x-1/2 w-44 h-64 glow [--glow:rgb(167_139_250/0.1)]"
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ duration: 0.8, delay: 0.1 }}

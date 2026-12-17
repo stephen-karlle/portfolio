@@ -10,8 +10,7 @@ import { MagicCard } from '@components/effects/magic-card'
 import { BlurFade } from '@components/animations/blur-fade'
 
 const glows = [
-  "absolute bottom-40 w-60 h-10 rounded-full blur-2xl opacity-40 bg-gradient-to-r from-violet-500 via-violet-400 to-violet-500 mix-blend-multiply",
-  "absolute bottom-40 w-30 h-10 rounded-full blur-2xl opacity-40 bg-gradient-to-r from-purple-600 via-purple-500 to-purple-600",
+  "glow absolute bottom-28 w-84 h-34 opacity-25 [--glow:var(--color-violet-500)]",
 ]
 
 const Contact = () => {
