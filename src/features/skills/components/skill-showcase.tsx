@@ -1,38 +1,41 @@
-"use client"
+"use client";
 
-import { useCallback, useRef, useState } from "react"
-import { motion, useInView } from "motion/react"
-import { skillFolders } from "@data/skills"
-import { useAutoAdvance } from "@hooks/useAutoAdvance"
-import { usePrefersReducedMotion } from "@hooks/useMediaQuery"
-import SkillFiles from "./skill-files"
-import SkillTabs from "./skill-tabs"
+import { useCallback, useRef, useState } from "react";
+import { motion, useInView } from "motion/react";
 
-const ADVANCE_MS = 7000
+import { useAutoAdvance } from "@/hooks/useAutoAdvance";
+import { usePrefersReducedMotion } from "@/hooks/usePrefersReducedMotion";
 
-const SkillShowcase = () => {
-  const showcaseRef = useRef<HTMLDivElement>(null)
-  const isInView = useInView(showcaseRef, { amount: 0.3 })
-  const hasEntered = useInView(showcaseRef, { amount: 0.25, once: true })
-  const prefersReducedMotion = usePrefersReducedMotion()
-  const [selectedIndex, setSelectedIndex] = useState(0)
-  const [isPaused, setIsPaused] = useState(false)
-  const [hasChosen, setHasChosen] = useState(false)
-  const folder = skillFolders[selectedIndex]
-  const FolderIcon = folder.icon
+import { SKILL_FOLDERS } from "../constants/skill-folders";
 
-  const advance = useCallback(() => setSelectedIndex((current) => (current + 1) % skillFolders.length), [])
+import { SkillFiles } from "./skill-files";
+import { SkillTabs } from "./skill-tabs";
+
+const ADVANCE_MS = 7000;
+
+export function SkillShowcase() {
+  const showcaseRef = useRef<HTMLDivElement>(null);
+  const isInView = useInView(showcaseRef, { amount: 0.3 });
+  const hasEntered = useInView(showcaseRef, { amount: 0.25, once: true });
+  const prefersReducedMotion = usePrefersReducedMotion();
+  const [selectedIndex, setSelectedIndex] = useState(0);
+  const [isPaused, setIsPaused] = useState(false);
+  const [hasChosen, setHasChosen] = useState(false);
+  const folder = SKILL_FOLDERS[selectedIndex];
+  const FolderIcon = folder.icon;
+
+  const advance = useCallback(() => setSelectedIndex((current) => (current + 1) % SKILL_FOLDERS.length), []);
 
   useAutoAdvance({
     isRunning: isInView && !isPaused && !hasChosen && !prefersReducedMotion,
     intervalMs: ADVANCE_MS,
     onAdvance: advance,
-  })
+  });
 
   const selectFolder = (index: number) => {
-    setHasChosen(true)
-    setSelectedIndex(index)
-  }
+    setHasChosen(true);
+    setSelectedIndex(index);
+  };
 
   return (
     <div ref={showcaseRef} className="w-full">
@@ -57,10 +60,15 @@ const SkillShowcase = () => {
               style={{ "--glow": folder.accent } as React.CSSProperties}
             />
 
-            <div key={folder.id} className="relative flex animate-rise items-start justify-between gap-4 motion-reduce:animate-none">
+            <div
+              key={folder.id}
+              className="relative flex animate-rise items-start justify-between gap-4 motion-reduce:animate-none"
+            >
               <div>
                 <h3 className="text-xl font-semibold tracking-tight text-white sm:text-2xl">{folder.title}</h3>
-                <p className="mt-2 min-h-[4.5rem] max-w-lg text-sm leading-6 text-gray-400 sm:min-h-12">{folder.description}</p>
+                <p className="mt-2 min-h-[4.5rem] max-w-lg text-sm leading-6 text-gray-400 sm:min-h-12">
+                  {folder.description}
+                </p>
               </div>
               <span
                 className="flex h-11 w-11 flex-shrink-0 items-center justify-center rounded-xl"
@@ -77,7 +85,7 @@ const SkillShowcase = () => {
             <div className="relative mt-6 flex items-center justify-between">
               <p className="text-xs text-gray-400">{folder.skills.length} tools</p>
               <span aria-hidden className="flex gap-1.5">
-                {skillFolders.map(({ id, accent }, index) => (
+                {SKILL_FOLDERS.map(({ id, accent }, index) => (
                   <span
                     key={id}
                     className="h-1.5 rounded-full transition-all duration-300"
@@ -93,7 +101,5 @@ const SkillShowcase = () => {
         </div>
       </motion.div>
     </div>
-  )
+  );
 }
-
-export default SkillShowcase

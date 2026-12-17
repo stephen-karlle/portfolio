@@ -1,19 +1,21 @@
-import type { SkillFolder } from "@data/skills"
-import { useStep } from "@hooks/useStep"
-import SkillFile from "./skill-file"
+import { useStep } from "@/hooks/useStep";
 
-const LIT_MS = 1400
-const ROW_LENGTH = 5
+import type { SkillFolder } from "../types/skill.types";
+
+import { SkillFile } from "./cards/skill-file";
+
+const LIT_MS = 1400;
+const ROW_LENGTH = 5;
 
 type SkillFilesProps = {
-  folder: SkillFolder
-  hasEntered: boolean
-  isActive: boolean
-}
+  folder: SkillFolder;
+  hasEntered: boolean;
+  isActive: boolean;
+};
 
-const SkillFiles = ({ folder, hasEntered, isActive }: SkillFilesProps) => {
-  const step = useStep(folder.skills.length, LIT_MS, isActive && hasEntered)
-  const partner = (step + ROW_LENGTH + 2) % folder.skills.length
+export function SkillFiles({ folder, hasEntered, isActive }: SkillFilesProps) {
+  const step = useStep(folder.skills.length, LIT_MS, isActive && hasEntered);
+  const partner = (step + ROW_LENGTH + 2) % folder.skills.length;
 
   return (
     <ul
@@ -33,7 +35,5 @@ const SkillFiles = ({ folder, hasEntered, isActive }: SkillFilesProps) => {
         />
       ))}
     </ul>
-  )
+  );
 }
-
-export default SkillFiles
