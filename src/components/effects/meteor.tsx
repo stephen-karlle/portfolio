@@ -18,7 +18,7 @@ export function Meteors({
   maxDelay = 1.2,
   minDuration = 2,
   maxDuration = 10,
-  angle = 120,
+  angle = 90,
   className,
 }: MeteorsProps) {
   const [meteorStyles, setMeteorStyles] = useState<Array<React.CSSProperties>>([]);
@@ -27,7 +27,7 @@ export function Meteors({
     const styles = [...new Array(number)].map(() => ({
       "--angle": angle + "deg",
       top: "105%",
-      left: `${Math.floor(Math.random() * 120 - 25)}%`,
+      left: `${Math.floor(Math.random() * 100)}%`,
       animationDelay: Math.random() * (maxDelay - minDelay) + minDelay + "s",
       animationDuration: Math.floor(Math.random() * (maxDuration - minDuration) + minDuration) + "s",
     }));
