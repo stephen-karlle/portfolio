@@ -1,28 +1,22 @@
-import { Testimonial } from "@data/testimonials"
-import { motion } from "motion/react"
-import Link from "next/link"
+import Link from "next/link";
+import { motion } from "motion/react";
 
-const getInitials = (name: string) =>
-  name
-    .split(" ")
-    .map((part) => part[0])
-    .slice(0, 2)
-    .join("")
-    .toUpperCase()
+import type { Testimonial } from "../../types/testimonial.types";
+import { getInitials } from "../../utils/get-initials";
 
-interface TestimonialSlideProps {
-  testimonial: Testimonial
-  active: boolean
-}
+type TestimonialCardProps = {
+  testimonial: Testimonial;
+  isActive: boolean;
+};
 
-const TestimonialSlide = ({ testimonial, active }: TestimonialSlideProps) => {
+export function TestimonialCard({ testimonial, isActive }: TestimonialCardProps) {
   return (
     <motion.div
       data-slide
       className="snap-center flex-shrink-0 w-[19rem] sm:w-[24rem]"
       animate={{
-        opacity: active ? 1 : 0.3,
-        scale: active ? 1 : 0.9,
+        opacity: isActive ? 1 : 0.3,
+        scale: isActive ? 1 : 0.9,
       }}
       transition={{ duration: 0.4, ease: "easeOut" }}
     >
@@ -33,11 +27,9 @@ const TestimonialSlide = ({ testimonial, active }: TestimonialSlideProps) => {
         title={testimonial.relationship}
         className="relative flex flex-col items-center text-center rounded-xl border border-gray-900 bg-secondary px-6 pt-10 pb-6 overflow-hidden hover:border-gray-800 transition-colors duration-300"
       >
-        {/* Gradient top border accent */}
         <div className="absolute top-0 left-0 right-0 h-px bg-gradient-to-r from-transparent via-violet-500/50 to-transparent" />
 
-        {/* Spotlight */}
-        {active && (
+        {isActive && (
           <>
             <motion.div
               className="pointer-events-none absolute -top-44 left-1/2 -translate-x-1/2 w-72 h-96 glow [--glow:rgb(139_92_246/0.38)]"
@@ -65,23 +57,13 @@ const TestimonialSlide = ({ testimonial, active }: TestimonialSlideProps) => {
           {getInitials(testimonial.name)}
         </figure>
 
-        <p className="relative z-10 text-gray-200 text-sm font-semibold tracking-tight">
-          {testimonial.name}
-        </p>
-        <p className="relative z-10 text-gray-500 text-xs mt-0.5 mb-5">
-          {testimonial.role}
-        </p>
+        <p className="relative z-10 text-gray-200 text-sm font-semibold tracking-tight">{testimonial.name}</p>
+        <p className="relative z-10 text-gray-500 text-xs mt-0.5 mb-5">{testimonial.role}</p>
 
-        <p className="relative z-10 text-gray-400 text-sm leading-6 line-clamp-5">
-          {testimonial.quote}
-        </p>
+        <p className="relative z-10 text-gray-400 text-sm leading-6 line-clamp-5">{testimonial.quote}</p>
 
-        <p className="relative z-10 text-gray-600 text-[0.7rem] mt-5">
-          {testimonial.date}
-        </p>
+        <p className="relative z-10 text-gray-600 text-[0.7rem] mt-5">{testimonial.date}</p>
       </Link>
     </motion.div>
-  )
+  );
 }
-
-export default TestimonialSlide
