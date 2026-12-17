@@ -21,7 +21,7 @@ export function BoardLight({ hasEntered }: BoardLightProps) {
         className="absolute inset-0"
         style={{ "--light": LIGHT_COLOR } as React.CSSProperties}
         initial={{ opacity: 0 }}
-        animate={hasEntered ? { opacity: 0.66 } : undefined}
+        animate={hasEntered ? { opacity: 1 } : undefined}
         transition={{ duration: 0.9, ease: "easeInOut" }}
       >
         <div
@@ -30,7 +30,7 @@ export function BoardLight({ hasEntered }: BoardLightProps) {
             top: -800,
             translate: `${WALL_HEIGHT * WALL_LEAN}px ${WALL_HEIGHT}px`,
             backgroundImage:
-              "radial-gradient(closest-side, color-mix(in srgb, #030712 30%, transparent) 50%, color-mix(in srgb, #030712 62%, transparent) 76%, #030712 97%), linear-gradient(90deg, color-mix(in srgb, var(--light) 36%, #030712) 1.5px, transparent 1.5px), linear-gradient(color-mix(in srgb, var(--light) 36%, #030712) 1.5px, transparent 1.5px)",
+              "radial-gradient(closest-side, color-mix(in srgb, #030712 30%, transparent) 50%, color-mix(in srgb, #030712 62%, transparent) 76%, #030712 97%), linear-gradient(90deg, color-mix(in srgb, var(--light) 26%, #030712) 1.5px, transparent 1.5px), linear-gradient(color-mix(in srgb, var(--light) 26%, #030712) 1.5px, transparent 1.5px)",
             backgroundSize: "100% 100%, 100px 100px, 100px 100px",
             backgroundPosition: "0 0, 50% 50%, 50% 50%",
           }}
@@ -39,7 +39,7 @@ export function BoardLight({ hasEntered }: BoardLightProps) {
             className="absolute left-[360px] top-[400px] h-[800px] w-[1280px] bg-[color-mix(in_srgb,var(--light)_60%,#030712)]"
             style={{
               boxShadow:
-                "0 0 26px 2px rgb(237 233 254 / 0.3), 0 0 90px 10px color-mix(in srgb, var(--light) 46%, transparent), 0 0 200px 60px color-mix(in srgb, var(--light) 20%, transparent)",
+                "0 0 26px 2px rgb(237 233 254 / 0.2), 0 0 90px 10px color-mix(in srgb, var(--light) 32%, transparent), 0 0 200px 60px color-mix(in srgb, var(--light) 13%, transparent)",
             }}
           />
         </div>

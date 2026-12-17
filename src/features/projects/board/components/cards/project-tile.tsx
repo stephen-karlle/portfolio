@@ -78,10 +78,6 @@ export function ProjectTile({
                 <Scene isActive={isInView} />
               </div>
             )}
-            <span
-              aria-hidden
-              className="absolute inset-0 rounded-t-md bg-primary/30 transition-opacity duration-300 group-hover:opacity-0"
-            />
           </div>
 
           <div className="relative flex flex-1 items-center gap-2.5 border-t border-gray-900 px-3 py-2">
