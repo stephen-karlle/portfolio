@@ -5,6 +5,9 @@
   --font-mono: 'JetBrains Mono', monospace;
   --color-primary: #030712 ; 
   --color-secondary: #050a17;
+  --color-light: #8b5cf6;
+  --color-light-deep: #6d28d9;
+  --color-light-soft: #c4b5fd;
 }
 
 @theme inline {
@@ -48,13 +51,13 @@
   background-image: conic-gradient(
     from 152deg at 50% 0%,
     transparent,
-    rgb(167 139 250 / 0.03) 4deg,
-    rgb(139 92 246 / 0.12) 9deg,
-    rgb(167 139 250 / 0.21) 16deg,
-    rgb(196 181 253 / 0.3) 28deg,
-    rgb(167 139 250 / 0.21) 40deg,
-    rgb(139 92 246 / 0.12) 47deg,
-    rgb(167 139 250 / 0.03) 52deg,
+    color-mix(in srgb, var(--color-light) 3%, transparent) 4deg,
+    color-mix(in srgb, var(--color-light) 10%, transparent) 9deg,
+    color-mix(in srgb, var(--color-light) 19%, transparent) 16deg,
+    color-mix(in srgb, var(--color-light) 27%, transparent) 28deg,
+    color-mix(in srgb, var(--color-light) 19%, transparent) 40deg,
+    color-mix(in srgb, var(--color-light) 10%, transparent) 47deg,
+    color-mix(in srgb, var(--color-light) 3%, transparent) 52deg,
     transparent 56deg
   );
   mask-image: linear-gradient(to bottom, transparent 14%, rgb(0 0 0 / 0.35) 34%, black 52%, black 78%, transparent);
