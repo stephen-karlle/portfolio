@@ -16,9 +16,15 @@ export type SkillFolder = {
   skills: Skill[];
 };
 
-export type LogoPlace = {
-  x: number;
-  y: number;
-  depth: number;
-  opacity: number;
+export type GlobeLogo = {
+  key: string;
+  skill: Skill;
+  folderIndex: number;
+  index: number;
+  count: number;
+};
+
+export type GlobePlace = {
+  latitude: number;
+  longitude: number;
 };
