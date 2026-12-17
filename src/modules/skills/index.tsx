@@ -6,8 +6,8 @@ import SkillBoard from "./skill-board"
 
 const Skills = () => {
   return (
-    <section id="skills" className="relative w-full flex flex-col items-center z-10 overflow-x-clip py-24 scroll-mt-4">
-      <div className="w-full flex flex-col items-center justify-center px-4 sm:px-6">
+    <section id="skills" className="relative w-[calc(100%+2rem)] flex flex-col items-center z-10 overflow-clip py-24 lg:pb-32 xl:pb-36 scroll-mt-4">
+      <div className="relative z-10 w-full flex flex-col items-center justify-center px-4 sm:px-6">
         <BlurFade delay={0} inView>
           <div className="flex flex-row items-center justify-center mb-4">
             <Code01 className="w-4 h-4 text-violet-500" />

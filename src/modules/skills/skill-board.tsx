@@ -7,6 +7,7 @@ import { useAutoAdvance } from "@hooks/useAutoAdvance"
 import { useIsDesktop, usePrefersReducedMotion } from "@hooks/useMediaQuery"
 import { useTabKeys } from "@hooks/useTabKeys"
 import BoardHeader from "./board-header"
+import BoardLight from "./board-light"
 import BoardRail from "./board-rail"
 import BoardSidebar from "./board-sidebar"
 import SkillFile from "./skill-file"
@@ -44,6 +45,7 @@ const SkillBoard = () => {
 
   return (
     <div className="pointer-events-none relative mt-10 flex w-full max-w-4xl items-center justify-center px-4 sm:px-6 lg:mt-0 lg:h-[36rem] lg:max-w-none lg:px-0 xl:h-[44rem] 2xl:h-[49rem]">
+      <BoardLight key={folder.id} accent={folder.accent} />
       <div
         ref={boardRef}
         onMouseEnter={() => setIsHovered(true)}

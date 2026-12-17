@@ -17,6 +17,10 @@
   --animate-drift: drift 6s ease-in-out infinite;
   --animate-rise: rise 0.5s cubic-bezier(0.16, 1, 0.3, 1) backwards;
   --animate-lift-in: lift-in 0.45s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  --animate-light-up: light-up 0.8s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  --animate-flare-open: flare-open 1.3s cubic-bezier(0.16, 1, 0.3, 1) backwards;
+  --animate-breathe: breathe 5s ease-in-out infinite;
+  --animate-spark: spark 5s linear infinite;
 }
 
 .project-scene {
@@ -33,7 +37,8 @@
 }
 
 @media (min-width: 64rem) {
-  .skill-board {
+  .skill-board,
+  .skill-ground {
     transform: rotate(25deg) rotateX(-45deg) rotateZ(-45deg);
   }
 }
@@ -185,6 +190,40 @@ scrollbar-thumb:hover {
 
 @keyframes fade-in {
   from {
+    opacity: 0;
+  }
+}
+
+@keyframes light-up {
+  from {
+    opacity: 0;
+    transform: translateY(26px);
+  }
+}
+
+@keyframes flare-open {
+  from {
+    opacity: 0;
+    transform: translateY(-60px) scaleX(0.35);
+  }
+}
+
+@keyframes breathe {
+  50% {
+    opacity: 0.55;
+  }
+}
+
+@keyframes spark {
+  0% {
+    offset-distance: 0%;
+    opacity: 0;
+  }
+  15%, 70% {
+    opacity: 0.9;
+  }
+  100% {
+    offset-distance: 100%;
     opacity: 0;
   }
 }
