@@ -47,22 +47,6 @@
   }
 }
 
-.spotlight-beam {
-  background-image: conic-gradient(
-    from 152deg at 50% 0%,
-    transparent,
-    color-mix(in srgb, var(--color-light) 3%, transparent) 4deg,
-    color-mix(in srgb, var(--color-light) 10%, transparent) 9deg,
-    rgb(183 160 255 / 0.18) 16deg,
-    rgb(206 190 255 / 0.25) 28deg,
-    rgb(183 160 255 / 0.18) 40deg,
-    color-mix(in srgb, var(--color-light) 10%, transparent) 47deg,
-    color-mix(in srgb, var(--color-light) 3%, transparent) 52deg,
-    transparent 56deg
-  );
-  mask-image: linear-gradient(to bottom, transparent 14%, rgb(0 0 0 / 0.35) 34%, black 52%, black 78%, transparent);
-}
-
 @utility glow {
   background-image: radial-gradient(
     closest-side,
