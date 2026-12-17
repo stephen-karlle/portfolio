@@ -7,48 +7,22 @@ import { ShareIcon, ArrowIcon } from "@icons";
 import Button from "@components/ui/button";
 import Link from "next/link";
 import FeatureIcon from "@modules/projects/feature-icon";
+import ProjectBackdrop from "@modules/projects/project-backdrop";
 import ProjectGallery from "@modules/projects/project-gallery";
+import ProjectStatus from "@modules/projects/project-status";
+import { getProjectSlug, getProjectStatus } from "@lib/project";
 
 export default function ProjectPage() {
   const params = useParams();
 
   const project = projectsData.find((project) => {
     const paramName = Array.isArray(params?.name) ? params?.name[0] : params?.name;
-    return project.name.toLowerCase().replace(/\s+/g, "-") === paramName?.toLowerCase().replace(/\s+/g, "-");
+    return getProjectSlug(project.name) === getProjectSlug(paramName ?? "");
   });
 
   return (
     <article className="flex flex-col items-center justify-center w-full z-10">
-          <div
-        className="pointer-events-none fixed inset-0 z-0"
-        style={{
-          backgroundImage: `radial-gradient(circle, rgba(255,255,255,0.08) 1px, transparent 1px)`,
-          backgroundSize: "28px 28px",
-          WebkitMaskImage: "radial-gradient(ellipse 80% 60% at 50% 0%, black 30%, transparent 100%)",
-          maskImage: "radial-gradient(ellipse 80% 60% at 50% 0%, black 30%, transparent 100%)",
-        }}
-      />
-
-      {/* Aceternity-style spotlight */}
-      <div
-        className="pointer-events-none fixed top-[-20%] left-1/2 -translate-x-1/2 z-0"
-        style={{
-          width: "800px",
-          height: "600px",
-          background: "conic-gradient(from 180deg at 50% 50%, transparent 60deg, rgba(139,92,246,0.08) 120deg, rgba(99,102,241,0.1) 180deg, rgba(139,92,246,0.08) 240deg, transparent 300deg)",
-          filter: "blur(48px)",
-        }}
-      />
-
-      {/* Subtle top-center glow */}
-      <div
-        className="pointer-events-none fixed top-0 left-1/2 -translate-x-1/2 z-0"
-        style={{
-          width: "560px",
-          height: "280px",
-          background: "radial-gradient(ellipse at top, rgba(139,92,246,0.1) 0%, transparent 70%)",
-        }}
-      />
+      <ProjectBackdrop />
       {project ? (
         <section className="w-full flex flex-col justify-center items-start pt-20 pb-32 max-w-3xl gap-10">
 
@@ -63,12 +37,7 @@ export default function ProjectPage() {
           <div className="w-full flex items-start justify-between gap-6 flex-wrap">
             <div className="flex flex-col gap-2">
               <div className="flex items-center gap-2">
-                <span className={`w-1.5 h-1.5 ${project.isDeployed ? "bg-green-500" : "bg-amber-500"} rounded-full relative flex-shrink-0`}>
-                  <span className={`w-1.5 h-1.5 ${project.isDeployed ? "bg-green-500" : "bg-amber-500"} rounded-full animate-ping absolute`} />
-                </span>
-                <p className={`${project.isDeployed ? "text-green-500" : "text-amber-500"} text-[11px]`}>
-                  {project.isDeployed ? "Deployed" : "Prototype"}
-                </p>
+                <ProjectStatus project={project} />
                 <span className="w-3 h-px bg-gray-800" />
                 <p className="text-gray-700 text-[11px]">{project.createdAt}</p>
               </div>
@@ -82,7 +51,7 @@ export default function ProjectPage() {
               )}
             </div>
 
-            {project.isDeployed && project.link && (
+            {getProjectStatus(project).isLive && project.link && (
               <Button beam onClick={() => window.open(project.link, "_blank")}>
                 Live Preview
                 <ShareIcon className="w-3.5 h-3.5 stroke-2 stroke-white" />
@@ -97,7 +66,7 @@ export default function ProjectPage() {
               { label: "Type", value: project.type ?? "Personal Project" },
               { label: "Role", value: project.role ?? "Full-Stack Developer" },
               { label: "Year", value: project.createdAt ?? "—" },
-              { label: "Status", value: project.isDeployed ? "Live" : "Prototype" },
+              { label: "Status", value: getProjectStatus(project).label },
             ].map(({ label, value }) => (
               <div key={label} className="flex flex-col gap-1.5">
                 <p className="text-[9px] uppercase tracking-[0.12em] text-gray-700">{label}</p>
