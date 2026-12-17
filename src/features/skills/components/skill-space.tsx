@@ -12,6 +12,7 @@ import { useMouseShift } from "../hooks/ui/useMouseShift";
 import { getFarPlace, getNearPlace } from "../utils/get-logo-place";
 
 import { FloatingLogo } from "./shared/floating-logo";
+import { SkillPlanet } from "./shared/skill-planet";
 import { SkillTabs } from "./skill-tabs";
 
 const ADVANCE_MS = 7000;
@@ -58,11 +59,11 @@ export function SkillSpace() {
         onMouseMove={prefersReducedMotion ? undefined : handleMouseMove}
         onMouseLeave={handleMouseLeave}
         className={cn(
-          "relative h-[34rem] w-full [--spread-x:9rem] [--spread-y:13.5rem] sm:[--spread-x:17rem] sm:[--spread-y:13rem] lg:[--spread-x:34rem]",
+          "relative h-[36rem] w-full [--spread-x:9rem] [--spread-y:13.5rem] sm:-mt-20 sm:h-[46rem] sm:[--spread-x:18rem] sm:[--spread-y:16.5rem]",
           !isInView && "[&_*]:[animation-play-state:paused]",
         )}
       >
-        <span className="glow pointer-events-none absolute left-1/2 top-1/2 h-[30rem] w-[70rem] -translate-x-1/2 -translate-y-1/2 opacity-20 [--glow:var(--color-light-deep)]" />
+        <SkillPlanet />
         <motion.ul
           id="skill-logos"
           role="tabpanel"

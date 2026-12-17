@@ -2,7 +2,7 @@ import type { LogoPlace } from "../types/skill.types";
 
 const GOLDEN_ANGLE = 2.39996;
 const NEAR_DEPTHS = [0.95, 0.35, 0.7, 0.5, 1, 0.2, 0.6, 0.85, 0.4, 0.75, 0.25, 0.9, 0.5];
-const FAR_SPREAD = 1.35;
+const FAR_SPREAD = 2.4;
 
 const round = (value: number) => Math.round(value * 1000) / 1000;
 
