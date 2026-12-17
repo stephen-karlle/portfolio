@@ -54,7 +54,7 @@ export function FloatingLogo({
             )}
             <span className="relative block transition-[scale] duration-300 group-hover:scale-125">
               <span
-                className="block text-gray-300 transition-[width,height,color] duration-1000 group-hover:text-(--brand) group-hover:duration-300 [&>svg]:h-full [&>svg]:w-full"
+                className="block text-white transition-[width,height,color] duration-1000 group-hover:text-(--brand) group-hover:duration-300 [&>svg]:h-full [&>svg]:w-full"
                 style={{ width: size, height: size, "--brand": color } as CSSProperties}
               >
                 <Icon />
