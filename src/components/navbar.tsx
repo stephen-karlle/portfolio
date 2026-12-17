@@ -15,7 +15,7 @@ type NavbarProps = {
   scrollRef: RefObject<HTMLElement | null>;
 };
 
-const NAV_LINKS = ["home", "skills", "projects", "about", "testimonials"] as const;
+const NAV_LINKS = ["home", "projects", "skills", "about", "testimonials"] as const;
 
 const Navbar = ({ scrollRef }: NavbarProps) => {
   const hasScrolled = useHasScrolled(scrollRef, 30);

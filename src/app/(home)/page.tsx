@@ -52,9 +52,9 @@ export default function Home() {
       </div>
 
       <Divider />
-      <Skills />
-      <Divider />
       <Projects />
+      <Divider />
+      <Skills />
       <Divider />
       <About />
       <Divider />

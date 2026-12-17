@@ -29,7 +29,7 @@ const Footer = () => {
     { label: "Indeed", url: "#" },
   ];
 
-  const navLinks = ["home", "skills", "projects", "contact"];
+  const navLinks = ["home", "projects", "skills", "contact"];
 
   return (
     <footer className="flex-shrink-0 w-full flex items-start justify-center z-10 border-t border-white/[0.06]">
