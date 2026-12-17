@@ -84,14 +84,6 @@ export function SkillSpace() {
             );
           })}
         </motion.ul>
-        <span
-          aria-hidden
-          className="pointer-events-none absolute inset-y-0 left-0 w-1/5 bg-gradient-to-r from-primary to-transparent max-sm:hidden"
-        />
-        <span
-          aria-hidden
-          className="pointer-events-none absolute inset-y-0 right-0 w-1/5 bg-gradient-to-l from-primary to-transparent max-sm:hidden"
-        />
       </div>
     </div>
   );

@@ -7,7 +7,7 @@ import type { LogoPlace, Skill } from "../../types/skill.types";
 const SMALLEST_LOGO = 26;
 const DEPTH_GROWTH = 34;
 const SMALLEST_SHIFT = 10;
-const DEPTH_SHIFT = 110;
+const DEPTH_SHIFT = 50;
 
 type FloatingLogoProps = {
   skill: Skill;
