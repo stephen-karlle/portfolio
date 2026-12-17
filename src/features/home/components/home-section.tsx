@@ -14,9 +14,9 @@ export function HomeSection() {
       <HeroSection />
       <TechnologyStrip />
       <SectionDivider />
-      <ProjectsSection />
-      <SectionDivider />
       <SkillsSection />
+      <SectionDivider />
+      <ProjectsSection />
       <SectionDivider />
       <AboutSection />
       <SectionDivider />

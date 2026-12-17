@@ -1,3 +1,3 @@
-export const NAVBAR_SECTIONS = ["home", "projects", "skills", "about", "testimonials"];
+export const NAVBAR_SECTIONS = ["home", "skills", "projects", "about", "testimonials"];
 
-export const FOOTER_SECTIONS = ["home", "projects", "skills", "contact"];
+export const FOOTER_SECTIONS = ["home", "skills", "projects", "contact"];
