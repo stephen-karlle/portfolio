@@ -4,6 +4,7 @@ import { ArrowIcon } from '@icons/index'
 import { Particles } from '@components/effects/particles'
 import { Meteors } from '@components/effects/meteor'
 import Vignette from '@components/effects/vignette'
+import LightFlare from '@components/effects/light-flare'
 import Glows from '@components/effects/glows'
 import Button from '@components/ui/button'
 import { BlurFade } from '@components/animations/blur-fade'
@@ -15,16 +16,17 @@ const glows = [
 const Contact = () => {
   const behance = process.env.NEXT_PUBLIC_LINKEDIN || ""
   return (
-    <section id="contact" className="w-full flex flex-col items-center justify-center py-20 md:py-40 overflow-clip px-4 rounded-lg relative max-w-4xl">
+    <section id="contact" className="w-[calc(100%+2rem)] flex flex-col items-center justify-center pt-16 pb-20 md:pb-40 overflow-clip px-4 relative">
       <Meteors number={20} angle={75} />
       <Particles className="w-full h-full absolute opacity-30" size={0.5} />
       <Vignette top left right size="32" color=" from-primary to-transparent" className="z-40" />
       <Glows glows={glows} />
 
       <div className="w-full flex flex-col items-center justify-center z-40">
+        <LightFlare />
         <BlurFade delay={0} inView>
-          <div className="flex flex-row items-center justify-center mb-4 mt-24">
-            <ArrowIcon className="w-4 h-4 stroke-2 stroke-red-500 -rotate-45" />
+          <div className="flex flex-row items-center justify-center mb-4">
+            <ArrowIcon className="w-4 h-4 stroke-2 stroke-yellow-500 -rotate-45" />
             <p className="text-gray-200 text-sm font-medium ml-2">
               Connect
             </p>

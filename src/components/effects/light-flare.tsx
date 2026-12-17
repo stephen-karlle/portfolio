@@ -94,7 +94,7 @@ const LightFlare = () => {
           !isInView && "[&_*]:[animation-play-state:paused]"
         )}
       >
-        <div className="h-full w-full origin-top animate-flare-open motion-reduce:animate-none">
+        <div className="h-full w-full origin-top animate-flare-swell motion-reduce:animate-none">
           <svg viewBox="0 0 1200 560" className="absolute inset-0 h-full w-full overflow-visible">
             <defs>
               <radialGradient id="flare-body" gradientUnits="userSpaceOnUse" cx="600" cy="300" r="430">
@@ -154,9 +154,6 @@ const LightFlare = () => {
               <g clipPath="url(#flare-clip)">
                 <rect width="1200" height="560" fill="#030712" />
                 <rect width="1200" height="560" fill="url(#flare-body)" />
-                {rays.map(({ left, right, opacity }) => (
-                  <path key={left} d={`M600 130L${left} 520H${right}Z`} fill="url(#flare-ray)" opacity={opacity} />
-                ))}
                 <rect width="1200" height="560" fill="url(#flare-haze)" />
                 <rect width="1200" height="560" fill="url(#flare-core)" />
               </g>
@@ -166,6 +163,17 @@ const LightFlare = () => {
               <circle key={`${x}-${y}`} cx={x} cy={y} r={radius} fill="#e9e0ff" opacity="0.45" />
             ))}
           </svg>
+
+          <div
+            className="absolute inset-0 [mask-image:linear-gradient(transparent_14%,black_30%,black_52%,transparent_92%)]"
+            style={{ clipPath: `path("${FLARE_PATH}")` }}
+          >
+            <svg viewBox="0 0 1200 560" className="h-full w-full origin-[50%_12%] animate-flare-sway overflow-visible motion-reduce:animate-none">
+              {rays.map(({ left, right, opacity }) => (
+                <path key={left} d={`M600 60L${left} 560H${right}Z`} fill="url(#flare-ray)" opacity={opacity} />
+              ))}
+            </svg>
+          </div>
 
           <svg viewBox="0 0 1200 560" className="absolute inset-0 h-full w-full animate-breathe motion-reduce:animate-none">
             {twinklingStars.map(([x, y, radius]) => (
