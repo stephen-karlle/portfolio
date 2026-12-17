@@ -21,7 +21,7 @@ export function BoardLight({ hasEntered }: BoardLightProps) {
         className="absolute inset-0"
         style={{ "--light": LIGHT_COLOR } as React.CSSProperties}
         initial={{ opacity: 0 }}
-        animate={hasEntered ? { opacity: 1 } : undefined}
+        animate={hasEntered ? { opacity: 0.66 } : undefined}
         transition={{ duration: 0.9, ease: "easeInOut" }}
       >
         <div
