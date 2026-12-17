@@ -47,11 +47,18 @@ export function BoardLight({ hasEntered }: BoardLightProps) {
         <svg width="1" height="1" className="absolute left-0 top-0 overflow-visible">
           <defs>
             <linearGradient id="board-wall" x1="0" y1="1" x2="0" y2="0">
-              <stop offset="0" stopColor="#ffffff" />
-              <stop offset="0.1" style={{ stopColor: "color-mix(in srgb, var(--light) 50%, #ffffff)" }} />
-              <stop offset="0.34" style={{ stopColor: "color-mix(in srgb, var(--light) 92%, #ffffff)" }} />
-              <stop offset="0.72" style={{ stopColor: "color-mix(in srgb, var(--light) 55%, #060a16)" }} />
-              <stop offset="1" style={{ stopColor: "color-mix(in srgb, var(--light) 18%, #050914)" }} />
+              <stop offset="0" stopColor="var(--color-brand-300)" />
+              <stop offset="0.28" stopColor="var(--color-brand-500)" />
+              <stop offset="0.52" stopColor="var(--color-brand-700)" />
+              <stop offset="0.78" stopColor="var(--color-brand-900)" />
+              <stop offset="1" stopColor="var(--color-brand-950)" />
+            </linearGradient>
+            <linearGradient id="board-core" x1="0" x2="1">
+              <stop offset="0" stopColor="var(--color-brand-400)" stopOpacity="0" />
+              <stop offset="0.28" stopColor="var(--color-brand-200)" stopOpacity="0.26" />
+              <stop offset="0.5" stopColor="#ffffff" stopOpacity="0.72" />
+              <stop offset="0.72" stopColor="var(--color-brand-200)" stopOpacity="0.26" />
+              <stop offset="1" stopColor="var(--color-brand-400)" stopOpacity="0" />
             </linearGradient>
             <linearGradient id="board-streaks" x1="0" x2="0.09" y1="0" y2="0" spreadMethod="reflect">
               <stop offset="0" stopColor="#ffffff" stopOpacity="0.1" />
@@ -62,7 +69,7 @@ export function BoardLight({ hasEntered }: BoardLightProps) {
             <g key={x} transform={`matrix(1 ${slope} ${WALL_LEAN} 1 ${x} ${y})`}>
               <rect y={-HIDDEN_HEIGHT} width={width} height={WALL_HEIGHT + HIDDEN_HEIGHT} fill="url(#board-wall)" />
               <rect y={-HIDDEN_HEIGHT} width={width} height={WALL_HEIGHT + HIDDEN_HEIGHT} fill="url(#board-streaks)" />
-              <rect y={WALL_HEIGHT - 2} width={width} height="2.5" fill="#ffffff" opacity="0.85" />
+              <rect y={WALL_HEIGHT - 5} width={width} height="5.5" fill="url(#board-core)" />
             </g>
           ))}
         </svg>
