@@ -46,7 +46,7 @@ export function ScreenGallery({ groups }: ScreenGalleryProps) {
             className={cn(
               "h-10 flex-auto cursor-pointer whitespace-nowrap rounded-xl px-3.5 text-xs font-medium outline-none transition-colors focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-gray-200",
               index === groupIndex
-                ? "bg-violet-500/10 text-gray-100 ring-1 ring-inset ring-violet-500/30"
+                ? "bg-brand-500/10 text-gray-100 ring-1 ring-inset ring-brand-500/30"
                 : "text-gray-400 hover:text-gray-200",
             )}
           >
@@ -61,9 +61,9 @@ export function ScreenGallery({ groups }: ScreenGalleryProps) {
             <button
               type="button"
               onClick={() => setOpenIndex(index)}
-              className="group flex w-full cursor-zoom-in flex-col gap-2.5 rounded-xl text-left outline-none focus-visible:ring-2 focus-visible:ring-violet-500 focus-visible:ring-offset-4 focus-visible:ring-offset-primary"
+              className="group flex w-full cursor-zoom-in flex-col gap-2.5 rounded-xl text-left outline-none focus-visible:ring-2 focus-visible:ring-brand-500 focus-visible:ring-offset-4 focus-visible:ring-offset-primary"
             >
-              <span className="relative block aspect-[16/10] w-full overflow-hidden rounded-xl bg-secondary ring-1 ring-white/10 transition-shadow duration-300 group-hover:ring-violet-500/60">
+              <span className="relative block aspect-[16/10] w-full overflow-hidden rounded-xl bg-secondary ring-1 ring-white/10 transition-shadow duration-300 group-hover:ring-brand-500/60">
                 <Image
                   src={image}
                   alt={`${caption} screen`}

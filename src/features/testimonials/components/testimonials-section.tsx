@@ -40,7 +40,7 @@ export function TestimonialsSection() {
       </BlurFade>
 
       <div className="flex items-center gap-2 rounded-full border border-gray-900 relative z-10 px-4 py-2 mt-10 mb-24">
-        <span className="w-1.5 h-1.5 rounded-full bg-violet-500 flex-shrink-0" />
+        <span className="w-1.5 h-1.5 rounded-full bg-brand-500 flex-shrink-0" />
 
         <p className="text-gray-400 text-xs sm:text-sm">
           More recommendations on{" "}

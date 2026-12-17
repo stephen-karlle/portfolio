@@ -10,7 +10,7 @@ export const ABOUT_PANELS: AboutPanelContent[] = [
       "A summary of my professional experience, highlighting the roles I've held and the skills I've developed. Each position has contributed to my growth as a software engineer.",
     highlights: ["professional experience,"],
     icon: BriefcaseIcon,
-    color: "violet",
+    color: "brand",
     type: "timeline",
     data: [
       {
@@ -170,7 +170,7 @@ export const ABOUT_PANELS: AboutPanelContent[] = [
       "A glimpse into my academic journey, showcasing the institutions I've attended and the knowledge I've gained. Each stage has been a stepping stone towards my goal of becoming a proficient software engineer.",
     highlights: ["stepping stone"],
     icon: EducationIcon,
-    color: "indigo",
+    color: "brand",
     type: "timeline",
     data: [
       {

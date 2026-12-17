@@ -20,7 +20,7 @@ export function ProjectStorage({ projects, activeIndex }: ProjectStorageProps) {
           <path
             d={ARC_PATH}
             fill="none"
-            stroke="#8b5cf6"
+            stroke="var(--color-brand-500)"
             strokeWidth={5}
             strokeLinecap="round"
             pathLength={100}

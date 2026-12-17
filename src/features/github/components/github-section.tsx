@@ -18,10 +18,10 @@ type ContributionData = {
 
 const LEVELS: Record<number, string> = {
   0: "bg-gray-900",
-  1: "bg-violet-900/60",
-  2: "bg-violet-700/70",
-  3: "bg-violet-600",
-  4: "bg-violet-500",
+  1: "bg-brand-900/60",
+  2: "bg-brand-700/70",
+  3: "bg-brand-600",
+  4: "bg-brand-500",
 };
 
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
@@ -67,7 +67,7 @@ export function GithubSection() {
       <div className="w-full flex flex-col items-center md:items-start justify-center mb-8">
         <BlurFade delay={0} inView>
           <div className="flex flex-row items-center justify-center md:justify-start mb-4 mt-24">
-            <GitBranchIcon className="w-4 h-4 stroke-2 stroke-violet-500" />
+            <GitBranchIcon className="w-4 h-4 stroke-2 stroke-brand-500" />
             <p className="text-gray-200 text-sm font-medium ml-2">Activity</p>
           </div>
         </BlurFade>
@@ -86,7 +86,7 @@ export function GithubSection() {
       </div>
 
       <BlurFade delay={0.2} inView className="w-full relative">
-        <div className="absolute -inset-10 bg-violet-500/5 rounded-full blur-3xl pointer-events-none" />
+        <div className="absolute -inset-10 bg-brand-500/5 rounded-full blur-3xl pointer-events-none" />
         <div className="w-full rounded-xl p-2 bg-primary border border-gray-900 relative">
           <div className="w-full rounded-lg bg-secondary flex flex-col p-6 gap-6">
             {isLoading && (

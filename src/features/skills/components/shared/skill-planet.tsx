@@ -28,16 +28,16 @@ export function SkillPlanet() {
         <defs>
           <radialGradient id="planet-body" cx="0.5" cy="0.41" r="0.6">
             <stop offset="0.5" stopColor="#030712" />
-            <stop offset="0.7" stopColor="#1a0f42" />
-            <stop offset="0.84" stopColor="#4420a0" />
-            <stop offset="0.93" stopColor="#8b5cf6" />
-            <stop offset="0.975" stopColor="#cfc0ff" />
+            <stop offset="0.7" stopColor="var(--color-brand-950)" />
+            <stop offset="0.84" stopColor="var(--color-brand-700)" />
+            <stop offset="0.93" stopColor="var(--color-brand-500)" />
+            <stop offset="0.975" stopColor="var(--color-brand-200)" />
             <stop offset="1" stopColor="#ffffff" />
           </radialGradient>
           <linearGradient id="planet-line" x1="0" x2="1">
-            <stop offset="0" stopColor="#c4b5fd" stopOpacity="0.5" />
-            <stop offset="0.5" stopColor="#c4b5fd" stopOpacity="0.05" />
-            <stop offset="1" stopColor="#c4b5fd" stopOpacity="0.5" />
+            <stop offset="0" stopColor="var(--color-brand-300)" stopOpacity="0.5" />
+            <stop offset="0.5" stopColor="var(--color-brand-300)" stopOpacity="0.05" />
+            <stop offset="1" stopColor="var(--color-brand-300)" stopOpacity="0.5" />
           </linearGradient>
           <clipPath id="planet-clip">
             <circle cx={CENTER} cy={CENTER} r={RADIUS} />
@@ -65,12 +65,12 @@ export function SkillPlanet() {
           cy={CENTER}
           r={RADIUS}
           fill="none"
-          stroke="#ede9fe"
+          stroke="var(--color-brand-100)"
           strokeOpacity="0.55"
           strokeWidth="1.5"
         />
         {STARS.map(({ x, y, radius }) => (
-          <circle key={x} cx={x} cy={y} r={radius} fill="#ede9fe" opacity="0.55" />
+          <circle key={x} cx={x} cy={y} r={radius} fill="var(--color-brand-100)" opacity="0.55" />
         ))}
       </svg>
     </div>

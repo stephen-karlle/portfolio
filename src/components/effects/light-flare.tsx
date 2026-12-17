@@ -99,11 +99,11 @@ export function LightFlare() {
           <svg viewBox="0 0 1200 560" className="absolute inset-0 h-full w-full overflow-visible">
             <defs>
               <radialGradient id="flare-body" gradientUnits="userSpaceOnUse" cx="600" cy="300" r="430">
-                <stop offset="0" stopColor="#c4b0ff" />
-                <stop offset="0.28" stopColor="#8d5fee" />
-                <stop offset="0.52" stopColor="#6430c4" />
-                <stop offset="0.78" stopColor="#3b1578" stopOpacity="0.7" />
-                <stop offset="1" stopColor="#1e0b45" stopOpacity="0" />
+                <stop offset="0" stopColor="var(--color-brand-300)" />
+                <stop offset="0.28" stopColor="var(--color-brand-500)" />
+                <stop offset="0.52" stopColor="var(--color-brand-700)" />
+                <stop offset="0.78" stopColor="var(--color-brand-900)" stopOpacity="0.7" />
+                <stop offset="1" stopColor="var(--color-brand-950)" stopOpacity="0" />
               </radialGradient>
               <radialGradient
                 id="flare-haze"
@@ -111,9 +111,9 @@ export function LightFlare() {
                 r="1"
                 gradientTransform="translate(600 345) scale(200 120)"
               >
-                <stop offset="0" stopColor="#ede9fe" stopOpacity="0.6" />
-                <stop offset="0.5" stopColor="#b79cff" stopOpacity="0.34" />
-                <stop offset="1" stopColor="#8b5cf6" stopOpacity="0" />
+                <stop offset="0" stopColor="var(--color-brand-100)" stopOpacity="0.6" />
+                <stop offset="0.5" stopColor="var(--color-brand-300)" stopOpacity="0.34" />
+                <stop offset="1" stopColor="var(--color-brand-500)" stopOpacity="0" />
               </radialGradient>
               <radialGradient
                 id="flare-core"
@@ -122,23 +122,23 @@ export function LightFlare() {
                 gradientTransform="translate(600 280) scale(84 190)"
               >
                 <stop offset="0" stopColor="#ffffff" stopOpacity="0.72" />
-                <stop offset="0.42" stopColor="#f5f3ff" stopOpacity="0.5" />
-                <stop offset="0.72" stopColor="#d4c6ff" stopOpacity="0.26" />
-                <stop offset="1" stopColor="#b48cff" stopOpacity="0" />
+                <stop offset="0.42" stopColor="var(--color-brand-50)" stopOpacity="0.5" />
+                <stop offset="0.72" stopColor="var(--color-brand-200)" stopOpacity="0.26" />
+                <stop offset="1" stopColor="var(--color-brand-400)" stopOpacity="0" />
               </radialGradient>
               <linearGradient id="flare-ray" x1="0" y1="0" x2="0" y2="1">
                 <stop offset="0" stopColor="#ffffff" stopOpacity="0.45" />
-                <stop offset="1" stopColor="#d9c7ff" stopOpacity="0" />
+                <stop offset="1" stopColor="var(--color-brand-200)" stopOpacity="0" />
               </linearGradient>
               <linearGradient id="flare-edge" gradientUnits="userSpaceOnUse" x1="0" y1="18" x2="0" y2="455">
-                <stop offset="0" stopColor="#e3d0ff" stopOpacity="0" />
-                <stop offset="0.25" stopColor="#eadcff" />
-                <stop offset="0.7" stopColor="#b794ff" />
-                <stop offset="1" stopColor="#7c3aed" stopOpacity="0" />
+                <stop offset="0" stopColor="var(--color-brand-200)" stopOpacity="0" />
+                <stop offset="0.25" stopColor="var(--color-brand-100)" />
+                <stop offset="0.7" stopColor="var(--color-brand-400)" />
+                <stop offset="1" stopColor="var(--color-brand-600)" stopOpacity="0" />
               </linearGradient>
               <linearGradient id="flare-panel" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0" stopColor="#7c3aed" stopOpacity="0" />
-                <stop offset="1" stopColor="#7c3aed" stopOpacity="0.2" />
+                <stop offset="0" stopColor="var(--color-brand-600)" stopOpacity="0" />
+                <stop offset="1" stopColor="var(--color-brand-600)" stopOpacity="0.2" />
               </linearGradient>
               <linearGradient id="flare-fade" x1="0" y1="0" x2="0" y2="1">
                 <stop offset="0" stopColor="#ffffff" stopOpacity="0" />
@@ -159,7 +159,7 @@ export function LightFlare() {
               {panels.map(({ x, y, width }) => (
                 <g key={x}>
                   <rect x={x} y={y} width={width} height={470 - y} fill="url(#flare-panel)" />
-                  <path d={`M${x} ${y}V470`} stroke="#b794ff" strokeOpacity="0.16" />
+                  <path d={`M${x} ${y}V470`} stroke="var(--color-brand-400)" strokeOpacity="0.16" />
                 </g>
               ))}
               <g clipPath="url(#flare-clip)">
@@ -171,7 +171,7 @@ export function LightFlare() {
             </g>
             <path d={EDGE_PATH} fill="none" stroke="url(#flare-edge)" strokeWidth="1.4" />
             {steadyStars.map(([x, y, radius]) => (
-              <circle key={`${x}-${y}`} cx={x} cy={y} r={radius} fill="#e9e0ff" opacity="0.45" />
+              <circle key={`${x}-${y}`} cx={x} cy={y} r={radius} fill="var(--color-brand-100)" opacity="0.45" />
             ))}
           </svg>
 

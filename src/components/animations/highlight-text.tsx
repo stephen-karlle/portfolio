@@ -1,13 +1,13 @@
 import { cn } from "@/lib/utils";
 
 type HighlightTextProps = {
-  color?: "violet" | "indigo" | "amber" | "red";
+  color?: "brand" | "amber" | "red";
   className?: string;
   text?: string;
   highlights?: string[];
 };
 
-export function HighlightText({ className, text = "", highlights = [], color = "violet" }: HighlightTextProps) {
+export function HighlightText({ className, text = "", highlights = [], color = "brand" }: HighlightTextProps) {
   const baseStyle = "text-gray-400 text-base leading-6";
 
   const escapeRegExp = (string: string) => string.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
@@ -17,8 +17,7 @@ export function HighlightText({ className, text = "", highlights = [], color = "
   const parts = regex ? text.split(regex) : [text];
 
   const colorClasses = {
-    violet: "ring-violet-500 bg-violet-500/20 border-violet-500 text-violet-50",
-    indigo: "ring-indigo-500 bg-violet-500/20 border-indigo-500 text-indigo-50",
+    brand: "ring-brand-500 bg-brand-500/20 border-brand-500 text-brand-50",
     amber: "ring-amber-500 bg-amber-500/20 border-amber-500 text-amber-50",
     red: "ring-red-500 bg-red-500/20 border-red-500 text-red-50",
   };

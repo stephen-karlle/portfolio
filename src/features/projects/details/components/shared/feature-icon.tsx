@@ -25,7 +25,7 @@ import { Bot } from "lucide-react";
 
 export function FeatureIcon({ feature }: { feature: string }) {
   const f = feature.toLowerCase();
-  const cls = "w-3.5 h-3.5 text-violet-400";
+  const cls = "w-3.5 h-3.5 text-brand-400";
 
   if (f.includes("payment") || f.includes("credit") || f.includes("stripe") || f.includes("billing"))
     return <CreditCard01 className={cls} />;

@@ -7,8 +7,8 @@ type PayslipLineProps = {
 export function PayslipLine({ isAdded }: PayslipLineProps) {
   return (
     <span className="flex justify-between">
-      <span className={cn("h-1.5 w-1/2 rounded-sm", isAdded ? "bg-violet-500" : "bg-gray-700")} />
-      <span className={cn("h-1.5 w-1/5 rounded-sm", isAdded ? "bg-violet-500" : "bg-gray-700")} />
+      <span className={cn("h-1.5 w-1/2 rounded-sm", isAdded ? "bg-brand-500" : "bg-gray-700")} />
+      <span className={cn("h-1.5 w-1/5 rounded-sm", isAdded ? "bg-brand-500" : "bg-gray-700")} />
     </span>
   );
 }

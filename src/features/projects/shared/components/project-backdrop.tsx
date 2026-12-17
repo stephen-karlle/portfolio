@@ -16,7 +16,7 @@ export function ProjectBackdrop() {
           width: "800px",
           height: "600px",
           background:
-            "conic-gradient(from 180deg at 50% 50%, transparent 60deg, rgba(139,92,246,0.08) 120deg, rgba(99,102,241,0.1) 180deg, rgba(139,92,246,0.08) 240deg, transparent 300deg)",
+            "conic-gradient(from 180deg at 50% 50%, transparent 60deg, color-mix(in srgb, var(--color-brand-500) 8%, transparent) 120deg, color-mix(in srgb, var(--color-brand-600) 10%, transparent) 180deg, color-mix(in srgb, var(--color-brand-500) 8%, transparent) 240deg, transparent 300deg)",
           filter: "blur(48px)",
         }}
       />
@@ -25,7 +25,8 @@ export function ProjectBackdrop() {
         style={{
           width: "560px",
           height: "280px",
-          background: "radial-gradient(ellipse at top, rgba(139,92,246,0.1) 0%, transparent 70%)",
+          background:
+            "radial-gradient(ellipse at top, color-mix(in srgb, var(--color-brand-500) 10%, transparent) 0%, transparent 70%)",
         }}
       />
     </>

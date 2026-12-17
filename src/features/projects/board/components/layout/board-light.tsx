@@ -39,7 +39,7 @@ export function BoardLight({ hasEntered }: BoardLightProps) {
             className="absolute left-[360px] top-[400px] h-[800px] w-[1280px] bg-[color-mix(in_srgb,var(--light)_60%,#030712)]"
             style={{
               boxShadow:
-                "0 0 26px 2px rgb(237 233 254 / 0.2), 0 0 90px 10px color-mix(in srgb, var(--light) 32%, transparent), 0 0 200px 60px color-mix(in srgb, var(--light) 13%, transparent)",
+                "0 0 26px 2px rgb(223 233 255 / 0.2), 0 0 90px 10px color-mix(in srgb, var(--light) 32%, transparent), 0 0 200px 60px color-mix(in srgb, var(--light) 13%, transparent)",
             }}
           />
         </div>

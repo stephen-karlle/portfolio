@@ -5,9 +5,9 @@ type SpinningBorderProps = {
 };
 
 export function SpinningBorder({
-  fromColor = "#8b5cf6",
-  viaColor = "#ede9fe",
-  toColor = "#8b5cf6",
+  fromColor = "var(--color-brand-500)",
+  viaColor = "var(--color-brand-100)",
+  toColor = "var(--color-brand-500)",
 }: SpinningBorderProps) {
   return (
     <span

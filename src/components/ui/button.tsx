@@ -20,7 +20,7 @@ const baseStyles =
   "text-sm font-normal flex items-center justify-center gap-2 text-center rounded-lg h-8 px-4 flex-shrink-0 flex items-center justify-center";
 const variantStyles = {
   primary:
-    " bg-radial-[at_50%_75%] from-violet-500 from-40% to-violet-600 text-white ring-1 inset-shadow-xs ring-violet-500 inset-shadow-violet-300 border-b-1 border-violet-500 cursor-pointer pt-[1px]",
+    " bg-radial-[at_50%_75%] from-brand-500 from-40% to-brand-600 text-white ring-1 inset-shadow-xs ring-brand-500 inset-shadow-brand-300 border-b-1 border-brand-500 cursor-pointer pt-[1px]",
   secondary:
     " bg-radial-[at_50%_75%] from-gray-800 from-40% to-gray-900 text-white ring-1 inset-shadow-xs ring-gray-900 inset-shadow-gray-600 border-b-1 border-gray-900 cursor-pointer pt-[2px] cursor-pointer hover:bg-gray-700",
   tertiary: " hover:bg-gray-50 bg-white ring-1 text-gray-900 ring-gray-200 cursor-pointer shadow-md shadow-gray-100",

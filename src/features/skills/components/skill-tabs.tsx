@@ -41,7 +41,7 @@ export function SkillTabs({ selectedIndex, onSelect }: SkillTabsProps) {
             {isSelected && (
               <motion.span
                 layoutId="skill-tab-background"
-                className="absolute inset-x-3 bottom-0 h-px bg-violet-400"
+                className="absolute inset-x-3 bottom-0 h-px bg-brand-400"
                 transition={{ type: "spring", stiffness: 380, damping: 32 }}
               />
             )}
