@@ -54,8 +54,8 @@ export function AboutSection() {
           <div className="border-1 border-gray-900 w-full h-full rounded-2xl relative overflow-hidden bg-secondary flex flex-col items-center justify-center">
             <AboutTabs />
             <AboutPanels />
-            <PanelGlow />
           </div>
+          <PanelGlow />
         </section>
       </BlurFade>
     </section>
