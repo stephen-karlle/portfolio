@@ -4,13 +4,13 @@ import { Code01 } from "@untitledui/icons";
 
 import { BlurFade } from "@/components/animations/blur-fade";
 
-import { SkillTower } from "./skill-tower";
+import { SkillSpace } from "./skill-space";
 
 export function SkillsSection() {
   return (
     <section
       id="skills"
-      className="relative w-[calc(100%+2rem)] flex flex-col items-center z-10 gap-10 overflow-clip py-24 px-4 sm:px-6 scroll-mt-4"
+      className="relative w-[calc(100%+2rem)] flex flex-col items-center z-10 gap-8 overflow-clip pt-24 pb-10 px-4 sm:px-6 scroll-mt-4"
     >
       <div className="w-full flex flex-col items-center justify-center">
         <BlurFade delay={0} inView>
@@ -34,7 +34,7 @@ export function SkillsSection() {
         </BlurFade>
       </div>
 
-      <SkillTower />
+      <SkillSpace />
     </section>
   );
 }

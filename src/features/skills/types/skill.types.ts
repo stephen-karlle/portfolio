@@ -14,3 +14,9 @@ export type SkillFolder = {
   icon: SkillIcon;
   skills: Skill[];
 };
+
+export type LogoPlace = {
+  x: number;
+  y: number;
+  depth: number;
+};
