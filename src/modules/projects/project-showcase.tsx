@@ -1,41 +1,56 @@
 "use client"
 
+import { useCallback, useRef, useState } from "react"
 import { useAtom } from "jotai"
-import { motion, useReducedMotion } from "motion/react"
+import { useInView } from "motion/react"
 import { selectedProjectAtom } from "@atoms/projects"
 import type { Project } from "@data/projects"
+import { useAutoAdvance } from "@hooks/useAutoAdvance"
+import { usePrefersReducedMotion } from "@hooks/useMediaQuery"
 import ProjectStage from "./project-stage"
-import ProjectStrip from "./project-strip"
+import ProjectTabs from "./project-tabs"
+
+const ADVANCE_MS = 9000
 
 type ProjectShowcaseProps = {
   projects: Project[]
 }
 
 const ProjectShowcase = ({ projects }: ProjectShowcaseProps) => {
+  const showcaseRef = useRef<HTMLDivElement>(null)
+  const isInView = useInView(showcaseRef, { amount: 0.3 })
+  const prefersReducedMotion = usePrefersReducedMotion()
   const [selectedIndex, setSelectedIndex] = useAtom(selectedProjectAtom)
-  const prefersReducedMotion = useReducedMotion()
-  const selectedProject = projects[selectedIndex] ?? projects[0]
+  const [isPaused, setIsPaused] = useState(false)
+  const [hasChosen, setHasChosen] = useState(false)
+
+  const advance = useCallback(
+    () => setSelectedIndex((current) => (current + 1) % projects.length),
+    [projects.length, setSelectedIndex]
+  )
+
+  useAutoAdvance({
+    isRunning: isInView && !isPaused && !hasChosen && !prefersReducedMotion,
+    intervalMs: ADVANCE_MS,
+    onAdvance: advance,
+  })
+
+  const selectProject = (index: number) => {
+    setHasChosen(true)
+    setSelectedIndex(index)
+  }
 
   return (
-    <div className="relative w-full flex flex-col gap-5">
-      <div
-        className="pointer-events-none absolute inset-x-0 top-16 h-96 lg:-inset-x-16 rounded-full blur-3xl opacity-[0.13] transition-colors duration-700"
-        style={{ backgroundColor: selectedProject.accent }}
-      />
-
-      <ProjectStrip projects={projects} selectedIndex={selectedIndex} onSelect={setSelectedIndex} />
-
-      <div className="relative w-full pointer-events-none [perspective:1600px]">
-        <motion.div
-          className="pointer-events-auto origin-top"
-          initial={prefersReducedMotion ? false : { opacity: 0, rotateX: 24, y: 48, scale: 0.94 }}
-          whileInView={{ opacity: 1, rotateX: 0, y: 0, scale: 1 }}
-          viewport={{ once: true, amount: 0.25 }}
-          transition={{ duration: 1.1, ease: [0.16, 1, 0.3, 1] }}
-        >
-          <ProjectStage projects={projects} selectedIndex={selectedIndex} />
-        </motion.div>
-      </div>
+    <div
+      ref={showcaseRef}
+      onMouseEnter={() => setIsPaused(true)}
+      onMouseLeave={() => setIsPaused(false)}
+      onFocus={() => setIsPaused(true)}
+      onBlur={() => setIsPaused(false)}
+      className="relative flex w-full flex-col gap-4"
+    >
+      <ProjectTabs projects={projects} selectedIndex={selectedIndex} onSelect={selectProject} />
+      <ProjectStage projects={projects} selectedIndex={selectedIndex} isActive={isInView} />
     </div>
   )
 }

@@ -2,22 +2,24 @@
 
 import Image from "next/image"
 import Link from "next/link"
-import { AnimatePresence, motion, useReducedMotion } from "motion/react"
 import { ArrowIcon } from "@icons"
-import BeamBorder from "@components/animations/beam-border"
 import { buttonStyles } from "@components/ui/button"
 import type { Project } from "@data/projects"
-import { getProjectHref, getProjectYear } from "@lib/project"
+import { getProjectHref, getProjectSlug, getProjectYear } from "@lib/project"
 import { cn } from "@lib/utils"
+import { projectScenes } from "./scenes"
+
+const SHOWN_TECHNOLOGIES = 4
 
 type ProjectStageProps = {
   projects: Project[]
   selectedIndex: number
+  isActive: boolean
 }
 
-const ProjectStage = ({ projects, selectedIndex }: ProjectStageProps) => {
-  const prefersReducedMotion = useReducedMotion()
+const ProjectStage = ({ projects, selectedIndex, isActive }: ProjectStageProps) => {
   const project = projects[selectedIndex] ?? projects[0]
+  const Scene = projectScenes[getProjectSlug(project.name)]
 
   return (
     <Link
@@ -25,17 +27,31 @@ const ProjectStage = ({ projects, selectedIndex }: ProjectStageProps) => {
       role="tabpanel"
       aria-labelledby={`project-tab-${selectedIndex}`}
       href={getProjectHref(project)}
-      className="group relative block w-full rounded-xl p-2 bg-primary outline-none focus-visible:ring-2 focus-visible:ring-violet-500"
+      className="group relative flex w-full flex-col gap-5 overflow-hidden rounded-3xl bg-[#070912] p-4 outline-none ring-1 ring-white/[0.06] transition-shadow duration-300 hover:ring-white/[0.12] focus-visible:ring-2 focus-visible:ring-violet-500 sm:p-8"
     >
-      <BeamBorder size={200} />
+      <span className="pointer-events-none absolute inset-0 opacity-[0.04] [background-image:radial-gradient(circle_at_1px_1px,white_1px,transparent_0)] [background-size:24px_24px]" />
+      <span
+        key={`glow-${project.name}`}
+        className="glow pointer-events-none absolute -right-60 -top-72 h-[44rem] w-[44rem] animate-[fade-in_0.8s_ease-out] opacity-20"
+        style={{ "--glow": project.accent } as React.CSSProperties}
+      />
 
-      <div className="relative w-full overflow-hidden rounded-lg border-1 border-gray-900 bg-secondary transition-colors duration-300 group-hover:border-gray-800">
-        <div
-          className="pointer-events-none absolute inset-x-0 top-0 z-10 h-px"
-          style={{ backgroundImage: `linear-gradient(to right, transparent, ${project.accent}, transparent)` }}
-        />
+      <div key={project.name} className="relative flex animate-rise items-start justify-between gap-4 motion-reduce:animate-none">
+        <div className="min-w-0">
+          <p className="text-xs text-gray-400">
+            {project.type}, {getProjectYear(project)}
+          </p>
+          <h3 className="mt-1.5 text-xl font-semibold tracking-tight text-white sm:text-2xl">{project.name}</h3>
+          <p className="mt-1.5 min-h-12 text-sm leading-6 text-gray-400 sm:min-h-6">{project.summary}</p>
+        </div>
+        <span className={cn(buttonStyles("primary"), "hidden h-9 sm:flex")}>
+          {project.hasCaseStudy ? "Read case study" : "View project"}
+          <ArrowIcon className="h-4 w-4 stroke-white stroke-2 transition-transform duration-300 group-hover:translate-x-0.5" />
+        </span>
+      </div>
 
-        <div className="relative w-full overflow-hidden aspect-[4/3] sm:aspect-video">
+      <div className="relative aspect-video w-full [container-type:inline-size]">
+        <div className="absolute inset-0 overflow-hidden rounded-xl bg-secondary ring-1 ring-white/10">
           {projects.map(({ name, images }, index) => (
             <Image
               key={name}
@@ -43,44 +59,38 @@ const ProjectStage = ({ projects, selectedIndex }: ProjectStageProps) => {
               alt={index === selectedIndex ? `${name} screenshot` : ""}
               aria-hidden={index !== selectedIndex}
               fill
-              sizes="(max-width: 896px) 100vw, 848px"
+              sizes="(max-width: 896px) 100vw, 784px"
               className={cn(
-                "object-cover object-left-top transition duration-500 ease-out motion-reduce:transition-none",
-                index === selectedIndex ? "opacity-100 scale-100 group-hover:scale-[1.015]" : "opacity-0 scale-[1.03]"
+                "object-cover object-top transition-[opacity,visibility] duration-500 ease-out motion-reduce:transition-none",
+                index === selectedIndex ? "visible opacity-100" : "invisible opacity-0"
               )}
             />
           ))}
-          <div className="pointer-events-none absolute inset-x-0 bottom-0 h-1/4 bg-gradient-to-t from-secondary to-transparent" />
         </div>
-
-        <div className="flex flex-col gap-5 p-5 sm:flex-row sm:items-end sm:justify-between sm:p-6">
-          <AnimatePresence mode="wait" initial={false}>
-            <motion.div
-              key={project.name}
-              className="min-w-0"
-              initial={prefersReducedMotion ? false : { opacity: 0, y: 8, filter: "blur(4px)" }}
-              animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-              exit={prefersReducedMotion ? undefined : { opacity: 0, y: -6, filter: "blur(4px)" }}
-              transition={{ duration: 0.18, ease: "easeOut" }}
-            >
-              <p className="text-xs text-gray-400">
-                {project.type}, {getProjectYear(project)}
-              </p>
-              <h3 className="mt-1.5 text-xl font-semibold tracking-tight text-white sm:text-2xl">
-                {project.name}
-              </h3>
-              <p className="mt-1.5 min-h-12 text-sm leading-6 text-gray-400 sm:min-h-6">
-                {project.summary}
-              </p>
-            </motion.div>
-          </AnimatePresence>
-
-          <span className={cn(buttonStyles("primary"), "w-full h-11 sm:h-9 sm:w-40")}>
-            {project.hasCaseStudy ? "Read case study" : "View project"}
-            <ArrowIcon className="w-4 h-4 stroke-2 stroke-white transition-transform duration-300 group-hover:translate-x-0.5" />
-          </span>
-        </div>
+        {Scene && (
+          <div key={project.name} aria-hidden className="project-scene pointer-events-none absolute inset-0 text-gray-900">
+            <Scene isActive={isActive} />
+          </div>
+        )}
       </div>
+
+      <div className="relative flex items-center justify-between gap-4">
+        <p className="truncate text-xs text-gray-400">{project.technologies.slice(0, SHOWN_TECHNOLOGIES).join(", ")}</p>
+        <span aria-hidden className="flex gap-1.5">
+          {projects.map(({ name }, index) => (
+            <span
+              key={name}
+              className={cn("h-1.5 rounded-full transition-all duration-300", index === selectedIndex ? "w-5" : "w-1.5 bg-white/10")}
+              style={index === selectedIndex ? { backgroundColor: project.accent } : undefined}
+            />
+          ))}
+        </span>
+      </div>
+
+      <span className={cn(buttonStyles("primary"), "relative h-11 w-full sm:hidden")}>
+        {project.hasCaseStudy ? "Read case study" : "View project"}
+        <ArrowIcon className="h-4 w-4 stroke-white stroke-2" />
+      </span>
     </Link>
   )
 }
