@@ -150,7 +150,7 @@ scrollbar-thumb:hover {
     opacity: 1;
   }
   100% {
-    transform: rotate(var(--angle)) translateX(-500px);
+    transform: rotate(var(--angle)) translateX(-60rem);
     opacity: 0;
   }
 }

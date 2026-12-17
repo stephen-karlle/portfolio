@@ -18,7 +18,7 @@ export function ContactSection() {
       id="contact"
       className="w-[calc(100%+2rem)] flex flex-col items-center justify-center pt-16 pb-20 md:pb-40 overflow-clip px-4 relative"
     >
-      <Meteors number={20} angle={75} />
+      <Meteors number={20} angle={120} />
       <Particles className="w-full h-full absolute opacity-30" size={0.5} />
       <Vignette top left right size="32" color=" from-primary to-transparent" className="z-40" />
       <Glows glows={GLOWS} />
