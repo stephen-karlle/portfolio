@@ -60,6 +60,7 @@ export type Skill = {
 export type SkillFolder = {
   id: string;
   title: string;
+  description: string;
   icon: SkillIcon;
   accent: string;
   skills: Skill[];
@@ -150,6 +151,8 @@ export const skillFolders: SkillFolder[] = [
   {
     id: "frontend",
     title: "Frontend",
+    description:
+      "Product interfaces engineered to feel immediate, expressive, and deliberate — from responsive web apps to native experiences.",
     icon: Code01,
     accent: "#8b5cf6",
     skills: frontendSkills,
@@ -157,6 +160,8 @@ export const skillFolders: SkillFolder[] = [
   {
     id: "backend",
     title: "Backend",
+    description:
+      "APIs, workers, real-time systems, and application logic designed around reliability instead of just making requests work.",
     icon: Server01,
     accent: "#f87171",
     skills: backendSkills,
@@ -164,6 +169,8 @@ export const skillFolders: SkillFolder[] = [
   {
     id: "data",
     title: "Data",
+    description:
+      "Relational, document, cache, vector, and object storage combined around the actual shape of the product.",
     icon: Database01,
     accent: "#38bdf8",
     skills: dataSkills,
@@ -171,6 +178,8 @@ export const skillFolders: SkillFolder[] = [
   {
     id: "cloud",
     title: "Cloud",
+    description:
+      "From Azure and Azure DevOps to AWS, containers, edge delivery, and self-hosted infrastructure.",
     icon: Cloud01,
     accent: "#34d399",
     skills: cloudSkills,
@@ -178,6 +187,8 @@ export const skillFolders: SkillFolder[] = [
   {
     id: "ai",
     title: "AI & Automation",
+    description:
+      "AI isn't a separate feature layer — I build it into products, workflows, media pipelines, and automation systems.",
     icon: Stars02,
     accent: "#fbbf24",
     skills: aiSkills,
@@ -185,6 +196,8 @@ export const skillFolders: SkillFolder[] = [
   {
     id: "engineering",
     title: "Engineering",
+    description:
+      "The connective tissue: repositories, package systems, reusable architecture, integrations, and design systems.",
     icon: GitBranch01,
     accent: "#a78bfa",
     skills: engineeringSkills,

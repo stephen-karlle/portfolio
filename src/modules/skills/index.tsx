@@ -2,15 +2,15 @@
 
 import { Code01 } from "@untitledui/icons"
 import { BlurFade } from "@components/animations/blur-fade"
-import SkillBoard from "./skill-board"
+import SkillShowcase from "./skill-showcase"
 
 const Skills = () => {
   return (
-    <section id="skills" className="relative w-[calc(100%+2rem)] flex flex-col items-center z-10 overflow-clip py-24 lg:pb-32 xl:pb-36 scroll-mt-4">
-      <div className="relative z-10 w-full flex flex-col items-center justify-center px-4 sm:px-6">
+    <section id="skills" className="relative w-full max-w-4xl flex flex-col items-center z-10 gap-12 py-24 px-4 sm:px-6 scroll-mt-4">
+      <div className="w-full flex flex-col items-center justify-center">
         <BlurFade delay={0} inView>
           <div className="flex flex-row items-center justify-center mb-4">
-            <Code01 className="w-4 h-4 text-violet-500" />
+            <Code01 className="w-4 h-4 text-red-500" />
             <p className="text-gray-200 text-sm font-medium ml-2">
               The Toolbox
             </p>
@@ -26,12 +26,12 @@ const Skills = () => {
         <BlurFade delay={0.15} inView>
           <p className="text-gray-400 text-center text-sm md:text-base mt-2 md:leading-7">
             The tools I use across interfaces, application logic, data, cloud and AI,
-            <span className="inline sm:block"> sorted into folders.</span>
+            <span className="inline sm:block"> one group at a time.</span>
           </p>
         </BlurFade>
       </div>
 
-      <SkillBoard />
+      <SkillShowcase />
     </section>
   )
 }
