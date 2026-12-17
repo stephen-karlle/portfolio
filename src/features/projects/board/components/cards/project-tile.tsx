@@ -8,7 +8,7 @@ import { cn } from "@/lib/utils";
 
 import { PROJECT_SCENES } from "../scenes";
 
-const GLOW_COLOR = "#8b5cf6";
+const GLOW_COLOR = "var(--color-light)";
 
 type ProjectTileProps = {
   project: Project;
@@ -60,7 +60,7 @@ export function ProjectTile({
           <span
             aria-hidden
             className={cn(
-              "absolute inset-0 rounded-lg shadow-[0_0_36px_4px_color-mix(in_srgb,var(--accent)_55%,transparent)] transition-opacity ease-in-out",
+              "absolute inset-0 rounded-lg shadow-[0_0_36px_4px_color-mix(in_srgb,var(--accent)_38%,transparent)] transition-opacity ease-in-out",
               isLit ? "opacity-100 duration-700" : "opacity-0 duration-[1600ms]",
             )}
           />
@@ -78,6 +78,10 @@ export function ProjectTile({
                 <Scene isActive={isInView} />
               </div>
             )}
+            <span
+              aria-hidden
+              className="absolute inset-0 rounded-t-md bg-primary/12 transition-opacity duration-300 group-hover:opacity-0"
+            />
           </div>
 
           <div className="relative flex flex-1 items-center gap-2.5 border-t border-gray-900 px-3 py-2">

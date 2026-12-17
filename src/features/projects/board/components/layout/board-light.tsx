@@ -1,6 +1,6 @@
 import { motion } from "motion/react";
 
-const LIGHT_COLOR = "#8b5cf6";
+const LIGHT_COLOR = "var(--color-light)";
 const WALL_HEIGHT = 18;
 const WALL_LEAN = -0.4666;
 const HIDDEN_HEIGHT = 20;
@@ -30,16 +30,16 @@ export function BoardLight({ hasEntered }: BoardLightProps) {
             top: -800,
             translate: `${WALL_HEIGHT * WALL_LEAN}px ${WALL_HEIGHT}px`,
             backgroundImage:
-              "radial-gradient(closest-side, color-mix(in srgb, #030712 30%, transparent) 50%, color-mix(in srgb, #030712 62%, transparent) 76%, #030712 97%), linear-gradient(90deg, color-mix(in srgb, var(--light) 60%, #030712) 1.5px, transparent 1.5px), linear-gradient(color-mix(in srgb, var(--light) 60%, #030712) 1.5px, transparent 1.5px)",
+              "radial-gradient(closest-side, color-mix(in srgb, #030712 30%, transparent) 50%, color-mix(in srgb, #030712 62%, transparent) 76%, #030712 97%), linear-gradient(90deg, color-mix(in srgb, var(--light) 36%, #030712) 1.5px, transparent 1.5px), linear-gradient(color-mix(in srgb, var(--light) 36%, #030712) 1.5px, transparent 1.5px)",
             backgroundSize: "100% 100%, 100px 100px, 100px 100px",
             backgroundPosition: "0 0, 50% 50%, 50% 50%",
           }}
         >
           <div
-            className="absolute left-[360px] top-[400px] h-[800px] w-[1280px] bg-(--light)"
+            className="absolute left-[360px] top-[400px] h-[800px] w-[1280px] bg-[color-mix(in_srgb,var(--light)_60%,#030712)]"
             style={{
               boxShadow:
-                "0 0 90px 10px color-mix(in srgb, var(--light) 75%, transparent), 0 0 200px 60px color-mix(in srgb, var(--light) 38%, transparent)",
+                "0 0 90px 10px color-mix(in srgb, var(--light) 42%, transparent), 0 0 200px 60px color-mix(in srgb, var(--light) 20%, transparent)",
             }}
           />
         </div>
@@ -47,9 +47,9 @@ export function BoardLight({ hasEntered }: BoardLightProps) {
         <svg width="1" height="1" className="absolute left-0 top-0 overflow-visible">
           <defs>
             <linearGradient id="board-wall" x1="0" y1="1" x2="0" y2="0">
-              <stop offset="0" stopColor="#ffffff" />
-              <stop offset="0.1" style={{ stopColor: "color-mix(in srgb, var(--light) 45%, #ffffff)" }} />
-              <stop offset="0.34" style={{ stopColor: "color-mix(in srgb, var(--light) 95%, #ffffff)" }} />
+              <stop offset="0" stopColor="#c4b5fd" />
+              <stop offset="0.1" style={{ stopColor: "color-mix(in srgb, var(--light) 80%, #ffffff)" }} />
+              <stop offset="0.34" style={{ stopColor: "color-mix(in srgb, var(--light) 85%, #060a16)" }} />
               <stop offset="0.72" style={{ stopColor: "color-mix(in srgb, var(--light) 55%, #060a16)" }} />
               <stop offset="1" style={{ stopColor: "color-mix(in srgb, var(--light) 18%, #050914)" }} />
             </linearGradient>
@@ -62,7 +62,7 @@ export function BoardLight({ hasEntered }: BoardLightProps) {
             <g key={x} transform={`matrix(1 ${slope} ${WALL_LEAN} 1 ${x} ${y})`}>
               <rect y={-HIDDEN_HEIGHT} width={width} height={WALL_HEIGHT + HIDDEN_HEIGHT} fill="url(#board-wall)" />
               <rect y={-HIDDEN_HEIGHT} width={width} height={WALL_HEIGHT + HIDDEN_HEIGHT} fill="url(#board-streaks)" />
-              <rect y={WALL_HEIGHT - 2} width={width} height="2.5" fill="#ffffff" opacity="0.9" />
+              <rect y={WALL_HEIGHT - 2} width={width} height="2.5" fill="#c4b5fd" opacity="0.8" />
             </g>
           ))}
         </svg>
