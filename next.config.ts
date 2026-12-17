@@ -6,18 +6,15 @@ const nextConfig: NextConfig = {
     qualities: [75, 95],
     remotePatterns: [
       {
-        protocol: 'https',
-        hostname: 'res.cloudinary.com',
+        protocol: "https",
+        hostname: "res.cloudinary.com",
       },
-    ]
+    ],
   },
-  allowedDevOrigins: [
-    '192.168.254.101',
-    'http://localhost:5173',
-  ],
+  allowedDevOrigins: ["192.168.254.101", "http://localhost:5173"],
   experimental: {
-      scrollRestoration: true,
-  }
+    scrollRestoration: true,
+  },
 };
 
 export default nextConfig;
