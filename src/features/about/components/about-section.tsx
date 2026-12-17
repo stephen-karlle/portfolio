@@ -40,8 +40,8 @@ export function AboutSection() {
 
       <BlurFade delay={0.2} inView className="w-full relative">
         <motion.div
-          className="glow absolute -inset-32 [--glow:rgb(34_197_94/0.09)] pointer-events-none"
-          animate={{ opacity: [0.4, 0.8, 0.4] }}
+          className="glow absolute -inset-32 [--glow:color-mix(in_srgb,var(--color-light-deep)_50%,transparent)] pointer-events-none"
+          animate={{ opacity: [0.7, 1, 0.7] }}
           transition={{ duration: 6, repeat: Infinity, ease: "easeInOut" }}
         />
         <section className="min-h-[40rem] max-h-[40rem] md:min-h-[50rem] md:max-h-[50rem] h-full flex items-center justify-center w-full rounded-xl p-2 relative bg-primary">
