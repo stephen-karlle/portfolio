@@ -48,13 +48,13 @@ export function FloatingLogo({
             {isNear && (
               <span
                 aria-hidden
-                className="glow absolute -inset-12 animate-breathe [--glow:color-mix(in_srgb,var(--color-light)_62%,transparent)] motion-reduce:animate-none"
+                className="glow absolute -inset-12 animate-breathe [--glow:color-mix(in_srgb,var(--color-light)_30%,transparent)] motion-reduce:animate-none"
                 style={{ animationDelay: `${order * -0.9}s` }}
               />
             )}
             <span className="relative block transition-[scale] duration-300 group-hover:scale-125">
               <span
-                className="block text-violet-50 transition-[width,height,color] duration-1000 group-hover:text-(--brand) group-hover:duration-300 [&>svg]:h-full [&>svg]:w-full"
+                className="block text-gray-300 transition-[width,height,color] duration-1000 group-hover:text-(--brand) group-hover:duration-300 [&>svg]:h-full [&>svg]:w-full"
                 style={{ width: size, height: size, "--brand": color } as CSSProperties}
               >
                 <Icon />
