@@ -33,7 +33,6 @@ type MagicCardGradientProps = MagicCardBaseProps & {
 
   glowFrom?: never;
   glowTo?: never;
-  glowAngle?: never;
   glowSize?: never;
   glowBlur?: never;
   glowOpacity?: never;
@@ -44,7 +43,6 @@ type MagicCardOrbProps = MagicCardBaseProps & {
 
   glowFrom?: string;
   glowTo?: string;
-  glowAngle?: number;
   glowSize?: number;
   glowBlur?: number;
   glowOpacity?: number;
@@ -88,10 +86,6 @@ export function MagicCard(props: MagicCardProps) {
   const glowTo = isOrbMode(props)
     ? (props.glowTo ?? "#6366f1")
     : "#6366f1";
-
-  const glowAngle = isOrbMode(props)
-    ? (props.glowAngle ?? 90)
-    : 90;
 
   const glowSize = isOrbMode(props)
     ? (props.glowSize ?? 420)
@@ -288,16 +282,14 @@ export function MagicCard(props: MagicCardProps) {
           aria-hidden="true"
           className="pointer-events-none absolute z-30"
           style={{
-            width: glowSize,
-            height: glowSize,
+            width: glowSize + glowBlur * 2,
+            height: glowSize + glowBlur * 2,
             x: orbX,
             y: orbY,
             translateX: "-50%",
             translateY: "-50%",
-            borderRadius: 9999,
-            filter: `blur(${glowBlur}px)`,
             opacity: orbVisible,
-            background: `linear-gradient(${glowAngle}deg, ${glowFrom}, ${glowTo})`,
+            background: `radial-gradient(closest-side, ${glowFrom}, color-mix(in srgb, ${glowTo} 55%, transparent) 45%, transparent)`,
             mixBlendMode: "screen",
             willChange: "transform, opacity",
           }}

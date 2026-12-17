@@ -4,34 +4,7 @@ import React, {
   ComponentPropsWithoutRef,
   useEffect,
   useRef,
-  useState,
 } from "react";
-
-type MousePosition = {
-  x: number;
-  y: number;
-}
-
-function MousePosition(): MousePosition {
-  const [mousePosition, setMousePosition] = useState<MousePosition>({
-    x: 0,
-    y: 0,
-  });
-
-  useEffect(() => {
-    const handleMouseMove = (event: MouseEvent) => {
-      setMousePosition({ x: event.clientX, y: event.clientY });
-    };
-
-    window.addEventListener("mousemove", handleMouseMove);
-
-    return () => {
-      window.removeEventListener("mousemove", handleMouseMove);
-    };
-  }, []);
-
-  return mousePosition;
-}
 
 interface ParticlesProps extends ComponentPropsWithoutRef<"div"> {
   className?: string;
@@ -91,7 +64,6 @@ export const Particles: React.FC<ParticlesProps> = ({
   const canvasContainerRef = useRef<HTMLDivElement>(null);
   const context = useRef<CanvasRenderingContext2D | null>(null);
   const circles = useRef<Circle[]>([]);
-  const mousePosition = MousePosition();
   const mouse = useRef<{ x: number; y: number }>({ x: 0, y: 0 });
   const canvasSize = useRef<{ w: number; h: number }>({ w: 0, h: 0 });
   const dpr = typeof window !== "undefined" ? window.devicePixelRatio : 1;
@@ -103,7 +75,12 @@ export const Particles: React.FC<ParticlesProps> = ({
       context.current = canvasRef.current.getContext("2d");
     }
     initCanvas();
-    animate();
+
+    const observer = new IntersectionObserver(([entry]) => {
+      if (rafID.current != null) window.cancelAnimationFrame(rafID.current);
+      rafID.current = entry.isIntersecting ? window.requestAnimationFrame(animate) : null;
+    });
+    if (canvasRef.current) observer.observe(canvasRef.current);
 
     const handleResize = () => {
       if (resizeTimeout.current) {
@@ -115,8 +92,11 @@ export const Particles: React.FC<ParticlesProps> = ({
     };
 
     window.addEventListener("resize", handleResize);
+    window.addEventListener("mousemove", handleMouseMove, { passive: true });
 
     return () => {
+      observer.disconnect();
+      window.removeEventListener("mousemove", handleMouseMove);
       if (rafID.current != null) {
         window.cancelAnimationFrame(rafID.current);
       }
@@ -128,10 +108,6 @@ export const Particles: React.FC<ParticlesProps> = ({
   }, [color]);
 
   useEffect(() => {
-    onMouseMove();
-  }, [mousePosition.x, mousePosition.y]);
-
-  useEffect(() => {
     initCanvas();
   }, [refresh]);
 
@@ -140,12 +116,12 @@ export const Particles: React.FC<ParticlesProps> = ({
     drawParticles();
   };
 
-  const onMouseMove = () => {
-    if (canvasRef.current) {
+  const handleMouseMove = (event: MouseEvent) => {
+    if (canvasRef.current && rafID.current != null) {
       const rect = canvasRef.current.getBoundingClientRect();
       const { w, h } = canvasSize.current;
-      const x = mousePosition.x - rect.left - w / 2;
-      const y = mousePosition.y - rect.top - h / 2;
+      const x = event.clientX - rect.left - w / 2;
+      const y = event.clientY - rect.top - h / 2;
       const inside = x < w / 2 && x > -w / 2 && y < h / 2 && y > -h / 2;
       if (inside) {
         mouse.current.x = x;
